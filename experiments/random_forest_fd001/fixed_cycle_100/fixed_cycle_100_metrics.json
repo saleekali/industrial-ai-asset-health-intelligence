@@ -1,0 +1,33 @@
+{
+    "experiment": "Random Forest Fixed-Cycle-100 Validation",
+    "dataset": "NASA C-MAPSS FD001",
+    "model": "Previously trained Random Forest Regressor",
+    "observation_cycle": 100,
+    "training_engine_count": 80,
+    "validation_engine_count": 20,
+    "validation_method": "Engine-wise holdout",
+    "prediction_method": "One prediction per unseen validation engine using features available at cycle 100.",
+    "negative_predictions_clipped_to_zero": true,
+    "metrics": {
+        "mae": 21.4667523148148,
+        "rmse": 27.93747910262773,
+        "nasa_score": 1044.8498012746704,
+        "mean_nasa_score": 52.24249006373352,
+        "number_of_engines": 20,
+        "raw_prediction_metrics": {
+            "mae": 21.4667523148148,
+            "rmse": 27.93747910262773,
+            "nasa_score": 1044.8498012746704,
+            "mean_nasa_score": 52.24249006373352,
+            "number_of_engines": 20
+        },
+        "clipped_prediction_metrics": {
+            "mae": 21.4667523148148,
+            "rmse": 27.93747910262773,
+            "nasa_score": 1044.8498012746704,
+            "mean_nasa_score": 52.24249006373352,
+            "number_of_engines": 20
+        }
+    },
+    "official_nasa_test_evaluated": false
+}

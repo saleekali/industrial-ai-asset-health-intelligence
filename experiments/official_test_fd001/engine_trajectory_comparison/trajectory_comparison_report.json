@@ -1,0 +1,192 @@
+{
+    "dataset": "NASA C-MAPSS FD001",
+    "selected_test_engines": [
+        67,
+        78,
+        8,
+        83,
+        9
+    ],
+    "number_of_training_matches": 3,
+    "matching_method": "Nearest Euclidean distance using standardised means and standard deviations of operating settings over the same observed-cycle prefix.",
+    "matching_features": [
+        "setting_1",
+        "setting_2"
+    ],
+    "sensor_features_used_for_matching": false,
+    "rul_labels_used_for_matching": false,
+    "limitations": [
+        "Matching is based on operating-setting profiles only.",
+        "Similar operating settings do not guarantee similar initial wear or degradation histories.",
+        "Training engines are truncated to the test engine's observed prefix length for plotting.",
+        "The same observed prefix length does not imply the same degradation stage.",
+        "Sensor trajectory comparisons are descriptive."
+    ],
+    "matches": [
+        {
+            "unit_number": 33,
+            "available_cycles": 200,
+            "setting_1_mean": 0.00019718309859154934,
+            "setting_1_std": 0.002239905168452005,
+            "setting_2_mean": -2.6760563380281694e-05,
+            "setting_2_std": 0.0002921304679004553,
+            "setting_distance": 0.6151070660895902,
+            "test_engine": 67,
+            "matched_prefix_cycles": 71
+        },
+        {
+            "unit_number": 61,
+            "available_cycles": 185,
+            "setting_1_mean": 0.00011408450704225359,
+            "setting_1_std": 0.002321746293636212,
+            "setting_2_mean": -7.88732394366197e-05,
+            "setting_2_std": 0.00028429081170853977,
+            "setting_distance": 0.8375973561049016,
+            "test_engine": 67,
+            "matched_prefix_cycles": 71
+        },
+        {
+            "unit_number": 75,
+            "available_cycles": 229,
+            "setting_1_mean": 0.0001295774647887324,
+            "setting_1_std": 0.002138605203358065,
+            "setting_2_mean": -3.239436619718311e-05,
+            "setting_2_std": 0.00029635088067239235,
+            "setting_distance": 1.1947023813679074,
+            "test_engine": 67,
+            "matched_prefix_cycles": 71
+        },
+        {
+            "unit_number": 55,
+            "available_cycles": 193,
+            "setting_1_mean": -0.00023750000000000005,
+            "setting_1_std": 0.0020443307448758,
+            "setting_2_mean": 3.194444444444444e-05,
+            "setting_2_std": 0.0002919410085430545,
+            "setting_distance": 1.0022427844217228,
+            "test_engine": 78,
+            "matched_prefix_cycles": 72
+        },
+        {
+            "unit_number": 73,
+            "available_cycles": 213,
+            "setting_1_mean": -0.0002611111111111111,
+            "setting_1_std": 0.0020536252197540512,
+            "setting_2_mean": -2.7777777777777772e-05,
+            "setting_2_std": 0.0002794946939578948,
+            "setting_distance": 1.0620154076325377,
+            "test_engine": 78,
+            "matched_prefix_cycles": 72
+        },
+        {
+            "unit_number": 76,
+            "available_cycles": 210,
+            "setting_1_mean": -0.00016944444444444442,
+            "setting_1_std": 0.0022253987713122393,
+            "setting_2_mean": 1.6666666666666674e-05,
+            "setting_2_std": 0.000282842712474619,
+            "setting_distance": 1.0747323580800112,
+            "test_engine": 78,
+            "matched_prefix_cycles": 72
+        },
+        {
+            "unit_number": 3,
+            "available_cycles": 179,
+            "setting_1_mean": 0.000163855421686747,
+            "setting_1_std": 0.002128016119676525,
+            "setting_2_mean": -1.0843373493975901e-05,
+            "setting_2_std": 0.00028895826529551886,
+            "setting_distance": 0.7414655042110626,
+            "test_engine": 8,
+            "matched_prefix_cycles": 166
+        },
+        {
+            "unit_number": 59,
+            "available_cycles": 231,
+            "setting_1_mean": 0.00018734939759036142,
+            "setting_1_std": 0.0021092787463321563,
+            "setting_2_mean": 3.132530120481929e-05,
+            "setting_2_std": 0.00030117349234681855,
+            "setting_distance": 0.981376789309627,
+            "test_engine": 8,
+            "matched_prefix_cycles": 166
+        },
+        {
+            "unit_number": 16,
+            "available_cycles": 209,
+            "setting_1_mean": 0.00010481927710843377,
+            "setting_1_std": 0.0022332591999331885,
+            "setting_2_mean": -3.6144578313253054e-06,
+            "setting_2_std": 0.00028893063457895916,
+            "setting_distance": 0.9946396617104931,
+            "test_engine": 8,
+            "matched_prefix_cycles": 166
+        },
+        {
+            "unit_number": 25,
+            "available_cycles": 230,
+            "setting_1_mean": -9.589041095890404e-06,
+            "setting_1_std": 0.0022830023721215837,
+            "setting_2_mean": 7.123287671232878e-05,
+            "setting_2_std": 0.0003215882895259367,
+            "setting_distance": 1.2382039320691958,
+            "test_engine": 83,
+            "matched_prefix_cycles": 73
+        },
+        {
+            "unit_number": 13,
+            "available_cycles": 163,
+            "setting_1_mean": -2.1917808219178134e-05,
+            "setting_1_std": 0.002197834960544685,
+            "setting_2_mean": 3.835616438356165e-05,
+            "setting_2_std": 0.0003023334532970977,
+            "setting_distance": 1.336380109175287,
+            "test_engine": 83,
+            "matched_prefix_cycles": 73
+        },
+        {
+            "unit_number": 23,
+            "available_cycles": 168,
+            "setting_1_mean": 0.00010547945205479456,
+            "setting_1_std": 0.0020555898004368414,
+            "setting_2_mean": 3.287671232876713e-05,
+            "setting_2_std": 0.0003101280312371879,
+            "setting_distance": 1.4014566595655578,
+            "test_engine": 83,
+            "matched_prefix_cycles": 73
+        },
+        {
+            "unit_number": 1,
+            "available_cycles": 192,
+            "setting_1_mean": -0.0003963636363636363,
+            "setting_1_std": 0.002005081148787535,
+            "setting_2_mean": 2.9090909090909086e-05,
+            "setting_2_std": 0.00028134270740195924,
+            "setting_distance": 0.9865486377166492,
+            "test_engine": 9,
+            "matched_prefix_cycles": 55
+        },
+        {
+            "unit_number": 55,
+            "available_cycles": 193,
+            "setting_1_mean": -0.0003600000000000001,
+            "setting_1_std": 0.002072644336458753,
+            "setting_2_mean": 3.636363636363638e-06,
+            "setting_2_std": 0.0002960120614026864,
+            "setting_distance": 1.1664575480311252,
+            "test_engine": 9,
+            "matched_prefix_cycles": 55
+        },
+        {
+            "unit_number": 99,
+            "available_cycles": 185,
+            "setting_1_mean": -0.0003436363636363636,
+            "setting_1_std": 0.001905662722840309,
+            "setting_2_mean": 7.272727272727272e-06,
+            "setting_2_std": 0.00030916576633641086,
+            "setting_distance": 1.26937674311875,
+            "test_engine": 9,
+            "matched_prefix_cycles": 55
+        }
+    ]
+}

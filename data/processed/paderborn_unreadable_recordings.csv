@@ -1,0 +1,2 @@
+bearing_id,file_path,recording_id,error_type,error_message
+KA08,C:\Users\Salee\OneDrive\Desktop\UE\assignments\SEM 1\MACHINE LEARNING 1\Industrial-AI-Asset-Health-Intelligence\data\raw\paderborn\extracted\KA08\KA08\N15_M01_F10_KA08_2.mat,N15_M01_F10_KA08_2,TypeError,Expecting matrix here

@@ -1,0 +1,56 @@
+{
+    "dataset": "NASA C-MAPSS FD001",
+    "experiment": "Cycle-based pseudo-censored calibration",
+    "model": "Two-layer LSTM with MC Dropout",
+    "random_seed": 42,
+    "mc_samples": 100,
+    "calibration_method": "Uncertainty-scaled split conformal",
+    "cutoff_selection": "Random sampling from empirical training cycle distribution",
+    "validation_engine_count": 20,
+    "cutoff_reached_exactly": 18,
+    "ended_before_cutoff": 2,
+    "calibration_multipliers": {
+        "0.9": 4.808567114460136,
+        "0.95": 5.6996392482765135
+    },
+    "official_test": {
+        "engine_count": 100,
+        "mae": 18.009038362503052,
+        "rmse": 25.134251407124413
+    },
+    "interval_metrics": [
+        {
+            "nominal_coverage": 0.9,
+            "observed_coverage": 0.98,
+            "mean_interval_width": 116.06463623046875,
+            "median_interval_width": 119.37770080566406,
+            "calibration_multiplier": 4.808567114460136,
+            "covered_engines": 98,
+            "total_engines": 100
+        },
+        {
+            "nominal_coverage": 0.95,
+            "observed_coverage": 0.99,
+            "mean_interval_width": 137.37518310546875,
+            "median_interval_width": 141.49951171875,
+            "calibration_multiplier": 5.6996392482765135,
+            "covered_engines": 99,
+            "total_engines": 100
+        }
+    ],
+    "uncertainty_error_relationship": {
+        "spearman_correlation": 0.6212541254125412,
+        "spearman_p_value": 5.333861561153016e-12,
+        "mean_uncertainty": 12.07335090637207,
+        "median_uncertainty": 12.413022994995117,
+        "mean_absolute_error": 18.009038362503052
+    },
+    "limitations": [
+        "Only 20 independent validation engines are available for calibration.",
+        "The cutoff distribution is derived from training cycle observations.",
+        "Some validation engines may end before their sampled cutoff and are flagged.",
+        "The pseudo-censoring procedure is a retrospective simulation, not a fully prospective deployment test.",
+        "MC Dropout standard deviation does not capture all sources of predictive uncertainty.",
+        "Official test labels are used only for final evaluation."
+    ]
+}

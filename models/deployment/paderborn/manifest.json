@@ -1,0 +1,107 @@
+{
+    "project": "Industrial AI - Asset Health Intelligence",
+    "dataset": "Paderborn University Bearing Dataset",
+    "artifact_type": "Deployment refit",
+    "research_validation_is_separate": true,
+    "anomaly_detection": {
+        "artifact": "anomaly_svm.joblib",
+        "model": "OneClassSVM",
+        "kernel": "rbf",
+        "gamma": "scale",
+        "scaler": "RobustScaler",
+        "features": [
+            "signal_mean",
+            "rms",
+            "standard_deviation",
+            "peak_to_peak",
+            "kurtosis",
+            "skewness",
+            "crest_factor",
+            "peak_amplitude"
+        ],
+        "selected_nu": 0.01,
+        "nu_selection": "Three-fold StratifiedKFold on bearing IDs; mean balanced accuracy, then mean ROC-AUC, then smaller nu.",
+        "cv_results": [
+            {
+                "nu": 0.01,
+                "mean_balanced_accuracy": 0.8773148148148149,
+                "mean_roc_auc": 0.9606481481481483
+            },
+            {
+                "nu": 0.03,
+                "mean_balanced_accuracy": 0.8773148148148149,
+                "mean_roc_auc": 0.9606481481481483
+            },
+            {
+                "nu": 0.05,
+                "mean_balanced_accuracy": 0.8773148148148149,
+                "mean_roc_auc": 0.9606481481481483
+            },
+            {
+                "nu": 0.1,
+                "mean_balanced_accuracy": 0.8773148148148149,
+                "mean_roc_auc": 0.9606481481481483
+            },
+            {
+                "nu": 0.15,
+                "mean_balanced_accuracy": 0.8148148148148149,
+                "mean_roc_auc": 0.9814814814814815
+            }
+        ]
+    },
+    "fault_diagnosis": {
+        "artifact": "fault_random_forest.joblib",
+        "model": "RandomForestClassifier",
+        "n_estimators": 500,
+        "max_features": "sqrt",
+        "min_samples_leaf": 2,
+        "class_weight": "balanced_subsample",
+        "features": [
+            "signal_mean",
+            "rms",
+            "standard_deviation",
+            "peak_amplitude",
+            "peak_to_peak",
+            "kurtosis",
+            "skewness",
+            "crest_factor",
+            "dominant_frequency_hz",
+            "spectral_centroid_hz",
+            "spectral_bandwidth_hz",
+            "spectral_entropy",
+            "total_spectral_power",
+            "band_power_0_500hz",
+            "band_power_ratio_0_500hz",
+            "band_power_500_1000hz",
+            "band_power_ratio_500_1000hz",
+            "band_power_1000_2000hz",
+            "band_power_ratio_1000_2000hz",
+            "band_power_2000_5000hz",
+            "band_power_ratio_2000_5000hz",
+            "band_power_5000_10000hz",
+            "band_power_ratio_5000_10000hz",
+            "band_power_10000_20000hz",
+            "band_power_ratio_10000_20000hz",
+            "band_power_20000_32000hz",
+            "band_power_ratio_20000_32000hz",
+            "band_power_32000_40000hz",
+            "band_power_ratio_32000_40000hz"
+        ],
+        "classes": {
+            "0": "healthy",
+            "1": "outer_race",
+            "2": "inner_race",
+            "3": "combined_inner_outer"
+        },
+        "aggregation": "Mean recording-level probabilities per bearing"
+    },
+    "training_data": {
+        "recordings": 2559,
+        "bearings": 32
+    },
+    "limitations": [
+        "Deployment refits are not independent validation results.",
+        "Models are based on the Paderborn benchmark dataset.",
+        "Performance on unseen industrial machines is not established."
+    ]
+}

@@ -1,0 +1,23 @@
+{
+    "model": "Random Forest Regressor",
+    "dataset": "NASA C-MAPSS FD001",
+    "validation_method": "Engine-wise holdout",
+    "validation_engines": 20,
+    "cycle_level_metrics": {
+        "mae": 23.88468684179139,
+        "rmse": 33.90990600534481,
+        "nasa_score": 1601181.2893183008,
+        "mean_nasa_score": 393.4106361961427,
+        "number_of_predictions": 4070
+    },
+    "censored_engine_level_metrics": {
+        "mae": 21.60073955026455,
+        "rmse": 31.564099503189578,
+        "nasa_score": 3801.236033911362,
+        "mean_nasa_score": 190.0618016955681,
+        "number_of_predictions": 20
+    },
+    "censored_observation_fraction": 0.7,
+    "censored_evaluation_description": "One observation per held-out validation engine, selected at approximately 70% of its observed training trajectory. This is a controlled validation simulation, not the official NASA test score.",
+    "official_nasa_test_evaluated": false
+}

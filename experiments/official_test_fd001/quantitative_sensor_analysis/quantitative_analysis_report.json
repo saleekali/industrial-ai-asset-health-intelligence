@@ -1,0 +1,65 @@
+{
+    "dataset": "NASA C-MAPSS FD001",
+    "test_engines": [
+        67,
+        78,
+        8,
+        83,
+        9
+    ],
+    "analysis_window_cycles": 30,
+    "sensor_selection": "Six sensors per test engine, selected from the previous temporal-trend analysis.",
+    "reference_population": "Training engines with sufficient observations to reach the same observed-cycle endpoint.",
+    "statistics": [
+        "Final-window sensor mean",
+        "Final-window sensor standard deviation",
+        "Final-window linear slope",
+        "Standardised trajectory RMSE against matched engines"
+    ],
+    "limitations": [
+        "A 30-cycle window is a descriptive summary.",
+        "Population z-scores assume the eligible training engines provide a useful reference distribution.",
+        "The training reference population may differ in initial wear and degradation stage.",
+        "Operating-setting matches do not guarantee equivalent degradation histories.",
+        "Sensors were selected using earlier exploratory analysis.",
+        "These comparisons are descriptive and do not establish causality or explain model errors by themselves.",
+        "The five test engines were selected because they had large LSTM errors; this is a post-hoc analysis."
+    ],
+    "engine_summary": [
+        {
+            "test_engine": 67,
+            "observed_cycles": 71,
+            "matched_training_engines": "33,61,75",
+            "mean_trajectory_rmse": 0.9624544437065324,
+            "median_trajectory_rmse": 0.9652198357954975
+        },
+        {
+            "test_engine": 78,
+            "observed_cycles": 72,
+            "matched_training_engines": "55,73,76",
+            "mean_trajectory_rmse": 1.624451151159225,
+            "median_trajectory_rmse": 1.703383739249702
+        },
+        {
+            "test_engine": 8,
+            "observed_cycles": 166,
+            "matched_training_engines": "3,59,16",
+            "mean_trajectory_rmse": 0.9506599188522867,
+            "median_trajectory_rmse": 0.9255156515176107
+        },
+        {
+            "test_engine": 83,
+            "observed_cycles": 73,
+            "matched_training_engines": "25,13,23",
+            "mean_trajectory_rmse": 0.8475716991074768,
+            "median_trajectory_rmse": 0.8373967807700111
+        },
+        {
+            "test_engine": 9,
+            "observed_cycles": 55,
+            "matched_training_engines": "1,55,99",
+            "mean_trajectory_rmse": 1.0025882110815159,
+            "median_trajectory_rmse": 1.0939011847033566
+        }
+    ]
+}

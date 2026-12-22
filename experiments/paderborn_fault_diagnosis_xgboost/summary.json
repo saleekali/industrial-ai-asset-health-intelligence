@@ -1,0 +1,133 @@
+{
+    "experiment": "Paderborn XGBoost fault diagnosis",
+    "recordings": 2559,
+    "independent_bearings": 32,
+    "feature_count": 29,
+    "features": [
+        "signal_mean",
+        "rms",
+        "standard_deviation",
+        "peak_amplitude",
+        "peak_to_peak",
+        "kurtosis",
+        "skewness",
+        "crest_factor",
+        "dominant_frequency_hz",
+        "spectral_centroid_hz",
+        "spectral_bandwidth_hz",
+        "spectral_entropy",
+        "total_spectral_power",
+        "band_power_0_500hz",
+        "band_power_ratio_0_500hz",
+        "band_power_500_1000hz",
+        "band_power_ratio_500_1000hz",
+        "band_power_1000_2000hz",
+        "band_power_ratio_1000_2000hz",
+        "band_power_2000_5000hz",
+        "band_power_ratio_2000_5000hz",
+        "band_power_5000_10000hz",
+        "band_power_ratio_5000_10000hz",
+        "band_power_10000_20000hz",
+        "band_power_ratio_10000_20000hz",
+        "band_power_20000_32000hz",
+        "band_power_ratio_20000_32000hz",
+        "band_power_32000_40000hz",
+        "band_power_ratio_32000_40000hz"
+    ],
+    "cross_validation": {
+        "method": "StratifiedKFold on unique bearing IDs",
+        "folds": 3,
+        "random_state": 42
+    },
+    "model": {
+        "type": "XGBClassifier",
+        "n_estimators": 400,
+        "learning_rate": 0.03,
+        "max_depth": 4,
+        "min_child_weight": 3,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 5.0,
+        "tree_method": "hist",
+        "sample_weight": "balanced"
+    },
+    "evaluation_unit": "Bearing-level mean probability aggregation",
+    "pooled_bearing_metrics": {
+        "accuracy": 0.53125,
+        "balanced_accuracy": 0.509469696969697,
+        "macro_precision": 0.5416666666666666,
+        "macro_recall": 0.509469696969697,
+        "macro_f1": 0.5203296703296703
+    },
+    "confusion_matrix": [
+        [
+            4,
+            1,
+            1,
+            0
+        ],
+        [
+            0,
+            7,
+            4,
+            1
+        ],
+        [
+            2,
+            4,
+            5,
+            0
+        ],
+        [
+            0,
+            2,
+            0,
+            1
+        ]
+    ],
+    "classification_report": {
+        "healthy": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.6666666666666666,
+            "support": 6.0
+        },
+        "outer_race": {
+            "precision": 0.5,
+            "recall": 0.5833333333333334,
+            "f1-score": 0.5384615384615384,
+            "support": 12.0
+        },
+        "inner_race": {
+            "precision": 0.5,
+            "recall": 0.45454545454545453,
+            "f1-score": 0.47619047619047616,
+            "support": 11.0
+        },
+        "combined_inner_outer": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.4,
+            "support": 3.0
+        },
+        "accuracy": 0.53125,
+        "macro avg": {
+            "precision": 0.5416666666666666,
+            "recall": 0.509469696969697,
+            "f1-score": 0.5203296703296703,
+            "support": 32.0
+        },
+        "weighted avg": {
+            "precision": 0.53125,
+            "recall": 0.53125,
+            "f1-score": 0.5281135531135531,
+            "support": 32.0
+        }
+    },
+    "limitations": [
+        "Only three independent combined-fault bearings are available.",
+        "The evaluation uses three-fold bearing-level cross-validation.",
+        "Results are internal cross-validation, not external validation.",
+        "Feature importance indicates model reliance, not causality."
+    ]
+}

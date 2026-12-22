@@ -1,0 +1,122 @@
+{
+    "dataset": "NASA C-MAPSS FD001",
+    "evaluation_type": "Held-out engine multi-cycle validation",
+    "cycles": [
+        80,
+        100,
+        120
+    ],
+    "validation_engine_count": 20,
+    "validation_engines": [
+        1,
+        5,
+        11,
+        13,
+        19,
+        23,
+        31,
+        32,
+        34,
+        40,
+        45,
+        46,
+        54,
+        71,
+        74,
+        77,
+        78,
+        81,
+        84,
+        91
+    ],
+    "models": [
+        "Random Forest",
+        "XGBoost",
+        "LSTM"
+    ],
+    "negative_prediction_policy": "Raw predictions retained in CSV; negative predictions clipped to zero for metrics.",
+    "results": [
+        {
+            "cycle": 80,
+            "model": "Random Forest",
+            "sample_count": 20,
+            "mae": 28.58599378908129,
+            "rmse": 34.70084381552331,
+            "nasa_score": 1640.4561431602376,
+            "mean_nasa_score": 82.02280715801189
+        },
+        {
+            "cycle": 80,
+            "model": "XGBoost",
+            "sample_count": 20,
+            "mae": 31.20875244140625,
+            "rmse": 35.89345609987843,
+            "nasa_score": 1944.4617856399182,
+            "mean_nasa_score": 97.22308928199591
+        },
+        {
+            "cycle": 80,
+            "model": "LSTM",
+            "sample_count": 20,
+            "mae": 25.016984939575195,
+            "rmse": 28.865240783982014,
+            "nasa_score": 613.0876516615979,
+            "mean_nasa_score": 30.654382583079894
+        },
+        {
+            "cycle": 100,
+            "model": "Random Forest",
+            "sample_count": 20,
+            "mae": 21.466752314814805,
+            "rmse": 27.93747910262773,
+            "nasa_score": 1044.8498012746686,
+            "mean_nasa_score": 52.24249006373343
+        },
+        {
+            "cycle": 100,
+            "model": "XGBoost",
+            "sample_count": 20,
+            "mae": 21.799660205841064,
+            "rmse": 26.852617062169923,
+            "nasa_score": 487.5258945821842,
+            "mean_nasa_score": 24.376294729109212
+        },
+        {
+            "cycle": 100,
+            "model": "LSTM",
+            "sample_count": 20,
+            "mae": 16.80385684967041,
+            "rmse": 20.74286886764014,
+            "nasa_score": 176.2562217348714,
+            "mean_nasa_score": 8.812811086743569
+        },
+        {
+            "cycle": 120,
+            "model": "Random Forest",
+            "sample_count": 20,
+            "mae": 21.246239073889072,
+            "rmse": 29.118113399409005,
+            "nasa_score": 1573.9198616443475,
+            "mean_nasa_score": 78.69599308221737
+        },
+        {
+            "cycle": 120,
+            "model": "XGBoost",
+            "sample_count": 20,
+            "mae": 22.72728395462036,
+            "rmse": 31.819465803538378,
+            "nasa_score": 2974.155849095402,
+            "mean_nasa_score": 148.7077924547701
+        },
+        {
+            "cycle": 120,
+            "model": "LSTM",
+            "sample_count": 20,
+            "mae": 16.753221702575683,
+            "rmse": 22.545107505808435,
+            "nasa_score": 225.64185538116914,
+            "mean_nasa_score": 11.282092769058456
+        }
+    ],
+    "limitations": "These are validation results, not official NASA test-set benchmark results. The models use different feature representations."
+}

@@ -1,0 +1,61 @@
+{
+    "experiment": "Paderborn 1D CNN fault diagnosis",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "independent_bearings": 32,
+    "successful_recordings": 2559,
+    "failed_recordings": 0,
+    "windows": 10236,
+    "window_length": 4096,
+    "windows_per_recording": 4,
+    "downsample_factor": 4,
+    "epochs": 12,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "cross_validation": {
+        "method": "StratifiedKFold on unique bearing IDs",
+        "folds": 3,
+        "random_state": 42
+    },
+    "evaluation_unit": "Mean window probabilities per recording, then mean recording probabilities per bearing",
+    "pooled_bearing_metrics": {
+        "accuracy": 0.53125,
+        "balanced_accuracy": 0.5075757575757576,
+        "macro_precision": 0.5217032967032967,
+        "macro_recall": 0.5075757575757576,
+        "macro_f1": 0.5090842490842491
+    },
+    "confusion_matrix": [
+        [
+            4,
+            0,
+            2,
+            0
+        ],
+        [
+            0,
+            8,
+            3,
+            1
+        ],
+        [
+            3,
+            4,
+            4,
+            0
+        ],
+        [
+            0,
+            1,
+            1,
+            1
+        ]
+    ],
+    "limitations": [
+        "Only 32 independent bearings are available.",
+        "Only three independent combined-fault bearings are available.",
+        "Four windows per recording are sampled at evenly spaced positions.",
+        "The model uses fixed training epochs without outer-test-based early stopping.",
+        "Results are internal cross-validation, not external validation."
+    ]
+}

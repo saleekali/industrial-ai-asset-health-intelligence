@@ -1,0 +1,21 @@
+{
+    "model": "XGBoost Regressor",
+    "dataset": "NASA C-MAPSS FD001",
+    "random_state": 42,
+    "validation_method": "Engine-wise GroupShuffleSplit",
+    "training_engines": 80,
+    "validation_engines": 20,
+    "feature_count": 150,
+    "cycle_level": {
+        "mae": 23.977651596069336,
+        "rmse": 33.19304994201535,
+        "nasa_score": 781680.1698818217,
+        "prediction_count": 4070
+    },
+    "fixed_cycle_100": {
+        "mae": 21.799659729003906,
+        "rmse": 26.852617178152418,
+        "nasa_score": 487.5258945821842,
+        "engine_count": 20
+    }
+}

@@ -1,0 +1,20 @@
+{
+    "dataset": "NASA C-MAPSS FD001",
+    "validation_protocol": "Engine-wise GroupShuffleSplit, 20 held-out engines, cycle 100",
+    "random_state": 42,
+    "engine_count": 20,
+    "feature_count": 150,
+    "negative_prediction_policy": "Predictions clipped to zero before scoring",
+    "Random Forest": {
+        "mae": 21.4667523148148,
+        "rmse": 27.93747910262773,
+        "nasa_score": 1044.8498012746686,
+        "negative_predictions_before_clipping": 0
+    },
+    "XGBoost": {
+        "mae": 21.799659729003906,
+        "rmse": 26.852617178152418,
+        "nasa_score": 487.5258945821842,
+        "negative_predictions_before_clipping": 0
+    }
+}

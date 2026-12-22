@@ -1,0 +1,62 @@
+{
+    "dataset": "NASA C-MAPSS FD001",
+    "model": "Two-layer LSTM with MC Dropout",
+    "device": "cuda",
+    "random_seed": 42,
+    "mc_samples": 100,
+    "calibration": {
+        "method": "Uncertainty-scaled split conformal",
+        "selection": "One pseudo-censored observation per validation engine",
+        "selection_quantile_range": [
+            0.1,
+            0.9
+        ],
+        "validation_engines": 20,
+        "calibration_multipliers": {
+            "0.9": 3.0740668064890797,
+            "0.95": 3.093392261281038
+        }
+    },
+    "official_test": {
+        "engines": 100,
+        "mae": 18.009038362503052,
+        "rmse": 25.134251407124413,
+        "mean_prediction_uncertainty": 12.07335090637207,
+        "median_prediction_uncertainty": 12.413022994995117
+    },
+    "interval_metrics": [
+        {
+            "nominal_coverage": 0.9,
+            "observed_coverage": 0.94,
+            "mean_interval_width": 74.22857666015625,
+            "median_interval_width": 76.31692504882812,
+            "calibration_multiplier": 3.0740668064890797,
+            "covered_engines": 94,
+            "total_engines": 100
+        },
+        {
+            "nominal_coverage": 0.95,
+            "observed_coverage": 0.94,
+            "mean_interval_width": 74.69522094726562,
+            "median_interval_width": 76.79670715332031,
+            "calibration_multiplier": 3.093392261281038,
+            "covered_engines": 94,
+            "total_engines": 100
+        }
+    ],
+    "uncertainty_error_relationship": {
+        "spearman_correlation": 0.6212541254125412,
+        "spearman_p_value": 5.333861561153016e-12,
+        "mean_uncertainty": 12.07335090637207,
+        "median_uncertainty": 12.413022994995117,
+        "mean_absolute_error": 18.009038362503052
+    },
+    "methodological_limitations": [
+        "Calibration uses 20 independent validation engines.",
+        "Pseudo-censoring samples one observation per engine from a reproducible range of available RUL values.",
+        "The pseudo-censored validation distribution may differ from the official test observation distribution.",
+        "MC Dropout standard deviation captures stochastic prediction variation, not all predictive uncertainty.",
+        "Official test labels are used only for final evaluation.",
+        "Observed coverage does not guarantee future coverage under distribution shift."
+    ]
+}

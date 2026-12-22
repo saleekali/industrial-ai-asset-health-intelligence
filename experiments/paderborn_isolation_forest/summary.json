@@ -1,0 +1,55 @@
+{
+    "experiment": "Paderborn Isolation Forest",
+    "evaluation": "Leave-one-healthy-bearing-out",
+    "independent_healthy_bearings": 6,
+    "damaged_bearings_evaluated_per_fold": 26,
+    "number_of_features": 21,
+    "feature_columns": [
+        "signal_mean",
+        "rms",
+        "standard_deviation",
+        "peak_amplitude",
+        "peak_to_peak",
+        "kurtosis",
+        "skewness",
+        "crest_factor",
+        "dominant_frequency_hz",
+        "spectral_centroid_hz",
+        "spectral_bandwidth_hz",
+        "spectral_entropy",
+        "total_spectral_power",
+        "band_power_ratio_0_500hz",
+        "band_power_ratio_500_1000hz",
+        "band_power_ratio_1000_2000hz",
+        "band_power_ratio_2000_5000hz",
+        "band_power_ratio_5000_10000hz",
+        "band_power_ratio_10000_20000hz",
+        "band_power_ratio_20000_32000hz",
+        "band_power_ratio_32000_40000hz"
+    ],
+    "n_estimators": 300,
+    "random_state": 42,
+    "threshold": "Isolation Forest decision_function threshold of zero",
+    "mean_fold_metrics": {
+        "accuracy": 0.9814814814814814,
+        "balanced_accuracy": 0.75,
+        "precision": 0.9814814814814814,
+        "recall": 1.0,
+        "f1": 0.990566037735849,
+        "roc_auc": 0.8461538461538463
+    },
+    "std_fold_metrics": {
+        "accuracy": 0.020286020648339516,
+        "balanced_accuracy": 0.27386127875258304,
+        "precision": 0.020286020648339516,
+        "recall": 0.0,
+        "f1": 0.010334387877455962,
+        "roc_auc": 0.17027648939368198
+    },
+    "limitations": [
+        "Only six independent healthy bearings are available.",
+        "The same damaged bearings are evaluated in every fold.",
+        "Recordings are aggregated to one median anomaly score per bearing.",
+        "The results are specific to this dataset and evaluation design."
+    ]
+}

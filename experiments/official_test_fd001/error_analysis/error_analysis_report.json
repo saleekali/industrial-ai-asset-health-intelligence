@@ -1,0 +1,452 @@
+{
+    "dataset": "NASA C-MAPSS FD001 official test set",
+    "number_of_engines": 100,
+    "prediction_policy": "Clipped predictions used for metrics, consistent with official test evaluation. Raw predictions retained in the source prediction file.",
+    "models": [
+        {
+            "model": "Random Forest",
+            "engines": 100,
+            "mae": 23.113771143301143,
+            "rmse": 33.46155559603492,
+            "mean_error_bias": 17.447542785917793,
+            "median_absolute_error": 14.585851190476156,
+            "maximum_absolute_error": 121.45542724867724,
+            "overpredictions": 76,
+            "underpredictions": 24,
+            "exact_predictions": 0,
+            "within_10_cycles": 40,
+            "within_20_cycles": 55,
+            "negative_raw_predictions": 0,
+            "total_nasa_score": 228247.01983575278,
+            "mean_nasa_score": 2282.470198357528
+        },
+        {
+            "model": "XGBoost",
+            "engines": 100,
+            "mae": 25.521796457767486,
+            "rmse": 35.52354492447907,
+            "mean_error_bias": 19.184529473781584,
+            "median_absolute_error": 18.020479202270508,
+            "maximum_absolute_error": 114.89222717285156,
+            "overpredictions": 72,
+            "underpredictions": 28,
+            "exact_predictions": 0,
+            "within_10_cycles": 36,
+            "within_20_cycles": 54,
+            "negative_raw_predictions": 0,
+            "total_nasa_score": 144549.27621912284,
+            "mean_nasa_score": 1445.4927621912284
+        },
+        {
+            "model": "LSTM",
+            "engines": 100,
+            "mae": 18.14661009788513,
+            "rmse": 25.442039748702832,
+            "mean_error_bias": 10.452962636947632,
+            "median_absolute_error": 12.794502258300781,
+            "maximum_absolute_error": 105.60830688476562,
+            "overpredictions": 74,
+            "underpredictions": 26,
+            "exact_predictions": 0,
+            "within_10_cycles": 42,
+            "within_20_cycles": 63,
+            "negative_raw_predictions": 0,
+            "total_nasa_score": 40804.81177670371,
+            "mean_nasa_score": 408.0481177670371
+        }
+    ],
+    "rul_range_performance": [
+        {
+            "model": "Random Forest",
+            "actual_rul_range": "0-30",
+            "engines": 25,
+            "mae": 9.639507898027897,
+            "rmse": 17.679776906775544,
+            "total_nasa_score": 378.644309788162
+        },
+        {
+            "model": "Random Forest",
+            "actual_rul_range": "31-60",
+            "engines": 14,
+            "mae": 10.797723081151645,
+            "rmse": 15.089295507491572,
+            "total_nasa_score": 60.73007887822377
+        },
+        {
+            "model": "Random Forest",
+            "actual_rul_range": "61-90",
+            "engines": 15,
+            "mae": 40.45204813889813,
+            "rmse": 51.28705123016816,
+            "total_nasa_score": 34858.05075435336
+        },
+        {
+            "model": "Random Forest",
+            "actual_rul_range": "91-120",
+            "engines": 33,
+            "mae": 32.10285235443569,
+            "rmse": 40.69920333790153,
+            "total_nasa_score": 192821.20023924668
+        },
+        {
+            "model": "Random Forest",
+            "actual_rul_range": "121-150",
+            "engines": 13,
+            "mae": 19.46511107411106,
+            "rmse": 22.951683989738143,
+            "total_nasa_score": 128.39445348634302
+        },
+        {
+            "model": "XGBoost",
+            "actual_rul_range": "0-30",
+            "engines": 25,
+            "mae": 10.031802072525025,
+            "rmse": 18.371053119334036,
+            "total_nasa_score": 621.0955273146324
+        },
+        {
+            "model": "XGBoost",
+            "actual_rul_range": "31-60",
+            "engines": 14,
+            "mae": 15.10539163861956,
+            "rmse": 19.117951007097506,
+            "total_nasa_score": 129.30293439466266
+        },
+        {
+            "model": "XGBoost",
+            "actual_rul_range": "61-90",
+            "engines": 15,
+            "mae": 42.94961446126302,
+            "rmse": 51.715542505284276,
+            "total_nasa_score": 18983.360186743957
+        },
+        {
+            "model": "XGBoost",
+            "actual_rul_range": "91-120",
+            "engines": 33,
+            "mae": 35.17287398829605,
+            "rmse": 44.20953893226401,
+            "total_nasa_score": 124623.3994656328
+        },
+        {
+            "model": "XGBoost",
+            "actual_rul_range": "121-150",
+            "engines": 13,
+            "mae": 21.920004037710335,
+            "rmse": 24.84177599130368,
+            "total_nasa_score": 192.118105036846
+        },
+        {
+            "model": "LSTM",
+            "actual_rul_range": "0-30",
+            "engines": 25,
+            "mae": 4.270910682678223,
+            "rmse": 5.3426138909311245,
+            "total_nasa_score": 15.525673160924757
+        },
+        {
+            "model": "LSTM",
+            "actual_rul_range": "31-60",
+            "engines": 14,
+            "mae": 9.99368327004569,
+            "rmse": 12.116661705201269,
+            "total_nasa_score": 32.062091536070085
+        },
+        {
+            "model": "LSTM",
+            "actual_rul_range": "61-90",
+            "engines": 15,
+            "mae": 27.82605234781901,
+            "rmse": 36.99471556188383,
+            "total_nasa_score": 38815.76322542029
+        },
+        {
+            "model": "LSTM",
+            "actual_rul_range": "91-120",
+            "engines": 33,
+            "mae": 27.768513997395832,
+            "rmse": 31.940352180602595,
+            "total_nasa_score": 1622.5991791159424
+        },
+        {
+            "model": "LSTM",
+            "actual_rul_range": "121-150",
+            "engines": 13,
+            "mae": 18.01730229304387,
+            "rmse": 24.440643636890677,
+            "total_nasa_score": 318.86160747047836
+        }
+    ],
+    "worst_engines": [
+        {
+            "model": "Random Forest",
+            "unit_number": 23,
+            "actual_rul": 113.0,
+            "predicted_rul": 234.45542724867724,
+            "residual": 121.45542724867724,
+            "absolute_error": 121.45542724867724,
+            "nasa_score": 188252.12106132344
+        },
+        {
+            "model": "Random Forest",
+            "unit_number": 15,
+            "actual_rul": 83.0,
+            "predicted_rul": 180.00864428164425,
+            "residual": 97.00864428164425,
+            "absolute_error": 97.00864428164425,
+            "nasa_score": 16330.718695562677
+        },
+        {
+            "model": "Random Forest",
+            "unit_number": 79,
+            "actual_rul": 63.0,
+            "predicted_rul": 159.25974999999997,
+            "residual": 96.25974999999997,
+            "absolute_error": 96.25974999999997,
+            "nasa_score": 15152.321078255314
+        },
+        {
+            "model": "Random Forest",
+            "unit_number": 19,
+            "actual_rul": 87.0,
+            "predicted_rul": 163.87229365079367,
+            "residual": 76.87229365079367,
+            "absolute_error": 76.87229365079367,
+            "nasa_score": 2179.325300534113
+        },
+        {
+            "model": "Random Forest",
+            "unit_number": 78,
+            "actual_rul": 107.0,
+            "predicted_rul": 182.1697142857142,
+            "residual": 75.1697142857142,
+            "absolute_error": 75.1697142857142,
+            "nasa_score": 1837.989341126386
+        },
+        {
+            "model": "Random Forest",
+            "unit_number": 99,
+            "actual_rul": 117.0,
+            "predicted_rul": 183.33669312169312,
+            "residual": 66.33669312169312,
+            "absolute_error": 66.33669312169312,
+            "nasa_score": 759.2667147451411
+        },
+        {
+            "model": "Random Forest",
+            "unit_number": 75,
+            "actual_rul": 113.0,
+            "predicted_rul": 178.63430555555558,
+            "residual": 65.63430555555558,
+            "absolute_error": 65.63430555555558,
+            "nasa_score": 707.6987595913614
+        },
+        {
+            "model": "Random Forest",
+            "unit_number": 27,
+            "actual_rul": 66.0,
+            "predicted_rul": 129.70759126984123,
+            "residual": 63.70759126984123,
+            "absolute_error": 63.70759126984123,
+            "nasa_score": 583.5013712806926
+        },
+        {
+            "model": "Random Forest",
+            "unit_number": 2,
+            "actual_rul": 98.0,
+            "predicted_rul": 160.38583201058205,
+            "residual": 62.38583201058205,
+            "absolute_error": 62.38583201058205,
+            "nasa_score": 511.13240803960707
+        },
+        {
+            "model": "Random Forest",
+            "unit_number": 67,
+            "actual_rul": 77.0,
+            "predicted_rul": 136.59185317460322,
+            "residual": 59.591853174603216,
+            "absolute_error": 59.591853174603216,
+            "nasa_score": 386.2944736323411
+        },
+        {
+            "model": "XGBoost",
+            "unit_number": 23,
+            "actual_rul": 113.0,
+            "predicted_rul": 227.89222717285156,
+            "residual": 114.89222717285156,
+            "absolute_error": 114.89222717285156,
+            "nasa_score": 97656.59560812237
+        },
+        {
+            "model": "XGBoost",
+            "unit_number": 78,
+            "actual_rul": 107.0,
+            "predicted_rul": 207.32315063476562,
+            "residual": 100.32315063476562,
+            "absolute_error": 100.32315063476562,
+            "nasa_score": 22748.878039794276
+        },
+        {
+            "model": "XGBoost",
+            "unit_number": 15,
+            "actual_rul": 83.0,
+            "predicted_rul": 176.1218719482422,
+            "residual": 93.12187194824219,
+            "absolute_error": 93.12187194824219,
+            "nasa_score": 11071.138588723408
+        },
+        {
+            "model": "XGBoost",
+            "unit_number": 67,
+            "actual_rul": 77.0,
+            "predicted_rul": 158.0350341796875,
+            "residual": 81.0350341796875,
+            "absolute_error": 81.0350341796875,
+            "nasa_score": 3305.030215615279
+        },
+        {
+            "model": "XGBoost",
+            "unit_number": 2,
+            "actual_rul": 98.0,
+            "predicted_rul": 172.39260864257812,
+            "residual": 74.39260864257812,
+            "absolute_error": 74.39260864257812,
+            "nasa_score": 1700.4921226123593
+        },
+        {
+            "model": "XGBoost",
+            "unit_number": 27,
+            "actual_rul": 66.0,
+            "predicted_rul": 140.17184448242188,
+            "residual": 74.17184448242188,
+            "absolute_error": 74.17184448242188,
+            "nasa_score": 1663.3408668049065
+        },
+        {
+            "model": "XGBoost",
+            "unit_number": 79,
+            "actual_rul": 63.0,
+            "predicted_rul": 136.10162353515625,
+            "residual": 73.10162353515625,
+            "absolute_error": 73.10162353515625,
+            "nasa_score": 1494.419956171102
+        },
+        {
+            "model": "XGBoost",
+            "unit_number": 19,
+            "actual_rul": 87.0,
+            "predicted_rul": 156.98373413085938,
+            "residual": 69.98373413085938,
+            "absolute_error": 69.98373413085938,
+            "nasa_score": 1093.8508392249482
+        },
+        {
+            "model": "XGBoost",
+            "unit_number": 6,
+            "actual_rul": 93.0,
+            "predicted_rul": 156.18186950683594,
+            "residual": 63.18186950683594,
+            "absolute_error": 63.18186950683594,
+            "nasa_score": 553.5666237909046
+        },
+        {
+            "model": "XGBoost",
+            "unit_number": 1,
+            "actual_rul": 112.0,
+            "predicted_rul": 174.58795166015625,
+            "residual": 62.58795166015625,
+            "absolute_error": 62.58795166015625,
+            "nasa_score": 521.5889277540492
+        },
+        {
+            "model": "LSTM",
+            "unit_number": 67,
+            "actual_rul": 77.0,
+            "predicted_rul": 182.60830688476562,
+            "residual": 105.60830688476562,
+            "absolute_error": 105.60830688476562,
+            "nasa_score": 38592.17353841811
+        },
+        {
+            "model": "LSTM",
+            "unit_number": 78,
+            "actual_rul": 107.0,
+            "predicted_rul": 167.3170166015625,
+            "residual": 60.3170166015625,
+            "absolute_error": 60.3170166015625,
+            "nasa_score": 415.4230373074329
+        },
+        {
+            "model": "LSTM",
+            "unit_number": 8,
+            "actual_rul": 95.0,
+            "predicted_rul": 154.4619140625,
+            "residual": 59.4619140625,
+            "absolute_error": 59.4619140625,
+            "nasa_score": 381.29455820759046
+        },
+        {
+            "model": "LSTM",
+            "unit_number": 83,
+            "actual_rul": 137.0,
+            "predicted_rul": 191.2208709716797,
+            "residual": 54.22087097167969,
+            "absolute_error": 54.22087097167969,
+            "nasa_score": 225.35104648320552
+        },
+        {
+            "model": "LSTM",
+            "unit_number": 9,
+            "actual_rul": 111.0,
+            "predicted_rul": 162.1209716796875,
+            "residual": 51.1209716796875,
+            "absolute_error": 51.1209716796875,
+            "nasa_score": 165.01815800866626
+        },
+        {
+            "model": "LSTM",
+            "unit_number": 2,
+            "actual_rul": 98.0,
+            "predicted_rul": 146.26510620117188,
+            "residual": 48.265106201171875,
+            "absolute_error": 48.265106201171875,
+            "nasa_score": 123.77481343175748
+        },
+        {
+            "model": "LSTM",
+            "unit_number": 19,
+            "actual_rul": 87.0,
+            "predicted_rul": 132.37840270996094,
+            "residual": 45.37840270996094,
+            "absolute_error": 45.37840270996094,
+            "nasa_score": 92.48867173089624
+        },
+        {
+            "model": "LSTM",
+            "unit_number": 45,
+            "actual_rul": 114.0,
+            "predicted_rul": 69.40265655517578,
+            "residual": -44.59734344482422,
+            "absolute_error": 44.59734344482422,
+            "nasa_score": 29.894089286230713
+        },
+        {
+            "model": "LSTM",
+            "unit_number": 54,
+            "actual_rul": 97.0,
+            "predicted_rul": 141.2902374267578,
+            "residual": 44.29023742675781,
+            "absolute_error": 44.29023742675781,
+            "nasa_score": 82.84951823337435
+        },
+        {
+            "model": "LSTM",
+            "unit_number": 93,
+            "actual_rul": 85.0,
+            "predicted_rul": 42.77875900268555,
+            "residual": -42.22124099731445,
+            "absolute_error": 42.22124099731445,
+            "nasa_score": 24.733348790362317
+        }
+    ]
+}

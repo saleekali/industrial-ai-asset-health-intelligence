@@ -1,0 +1,8 @@
+bearing_id,actual_class,random_forest_prediction,xgboost_prediction,cnn_prediction,actual_fault
+K002,0,2,2,2,healthy
+KA03,1,2,2,2,outer_race
+KB27,3,1,1,2,combined_inner_outer
+KI07,2,1,1,0,inner_race
+KI05,2,0,0,0,inner_race
+KI21,2,1,1,1,inner_race
+KI04,2,1,1,1,inner_race

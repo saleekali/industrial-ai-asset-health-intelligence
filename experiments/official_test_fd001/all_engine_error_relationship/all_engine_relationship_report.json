@@ -1,0 +1,79 @@
+{
+    "dataset": "NASA C-MAPSS FD001",
+    "number_of_test_engines": 100,
+    "number_of_engines_with_trajectory_references": 100,
+    "number_of_engines_with_insufficient_references": 1,
+    "insufficient_reference_engine_ids": [
+        49
+    ],
+    "minimum_references_for_slope_z_scores": 10,
+    "trajectory_window_cycles": 30,
+    "number_of_variable_sensors": 15,
+    "sensor_features": [
+        "sensor_2",
+        "sensor_3",
+        "sensor_4",
+        "sensor_6",
+        "sensor_7",
+        "sensor_8",
+        "sensor_9",
+        "sensor_11",
+        "sensor_12",
+        "sensor_13",
+        "sensor_14",
+        "sensor_15",
+        "sensor_17",
+        "sensor_20",
+        "sensor_21"
+    ],
+    "prediction_column": "lstm_predicted",
+    "prediction_policy": "Clipped LSTM predictions, consistent with official test evaluation.",
+    "method": "For each test engine, compare its final 30 observed cycles with all available training-engine prefixes ending at the same observed-cycle endpoint. Calculate standardised trajectory RMSE. Calculate sensor slope z-scores only when at least 10 training references are available.",
+    "correlations_with_absolute_lstm_error": {
+        "Population trajectory RMSE": {
+            "pearson_r": -0.14066105669323212,
+            "pearson_p_value": 0.16275168181269511,
+            "spearman_rho": -0.24614461446144612,
+            "spearman_p_value": 0.013564035177467224,
+            "sample_size": 100
+        },
+        "Nearest three trajectory RMSE": {
+            "pearson_r": 0.1443034619563551,
+            "pearson_p_value": 0.1520290952557198,
+            "spearman_rho": -0.12964896489648964,
+            "spearman_p_value": 0.19857459695746177,
+            "sample_size": 100
+        },
+        "Mean absolute sensor slope z-score": {
+            "pearson_r": -0.09212247777309587,
+            "pearson_p_value": 0.3644615925107558,
+            "spearman_rho": -0.0564625850340136,
+            "spearman_p_value": 0.5788236428872997,
+            "sample_size": 99
+        },
+        "Maximum absolute sensor slope z-score": {
+            "pearson_r": 0.05776709637335499,
+            "pearson_p_value": 0.5700687966027412,
+            "spearman_rho": 0.08315398886827458,
+            "spearman_p_value": 0.4131959404055793,
+            "sample_size": 99
+        },
+        "Median population trajectory RMSE": {
+            "pearson_r": -0.1350862223870837,
+            "pearson_p_value": 0.1802356700912304,
+            "spearman_rho": -0.2592259225922592,
+            "spearman_p_value": 0.009204941318465233,
+            "sample_size": 100
+        }
+    },
+    "limitations": [
+        "This is an observational analysis of one dataset.",
+        "Correlation does not establish causality.",
+        "Training engines are truncated to matching cycle endpoints, but their degradation stages may differ.",
+        "The same test set was used for model evaluation and this post-hoc error analysis.",
+        "Sensor slope scores summarise the final 30-cycle window and do not capture every temporal pattern.",
+        "Slope z-scores are omitted when fewer than 10 training references are available.",
+        "Operating settings and degradation-stage differences may influence trajectory comparisons.",
+        "The analysis does not prove that sensor differences caused individual model errors."
+    ]
+}

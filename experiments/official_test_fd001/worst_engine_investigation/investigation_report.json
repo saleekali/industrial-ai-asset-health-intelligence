@@ -1,0 +1,79 @@
+{
+    "dataset": "NASA C-MAPSS FD001",
+    "investigated_engines": [
+        67,
+        78,
+        8,
+        83,
+        9
+    ],
+    "sensor_reference": "Training-set sensor means and standard deviations calculated across all training observations.",
+    "interpretation_note": "Final sensor z-scores describe deviations from the overall training distribution. They are descriptive comparisons, not proof of anomalies or causes of prediction errors.",
+    "engine_results": [
+        {
+            "unit_number": 67,
+            "observed_cycles": 71,
+            "final_observed_cycle": 71,
+            "actual_rul": 77.0,
+            "lstm_predicted_rul": 182.60830688476562,
+            "lstm_error": 105.60830688476562,
+            "lstm_absolute_error": 105.60830688476562,
+            "most_unusual_sensor": "sensor_15",
+            "largest_absolute_z_score": 1.8383464366129851,
+            "sensors_above_2_std": 0,
+            "sensors_above_3_std": 0
+        },
+        {
+            "unit_number": 78,
+            "observed_cycles": 72,
+            "final_observed_cycle": 72,
+            "actual_rul": 107.0,
+            "lstm_predicted_rul": 167.3170166015625,
+            "lstm_error": 60.3170166015625,
+            "lstm_absolute_error": 60.3170166015625,
+            "most_unusual_sensor": "sensor_4",
+            "largest_absolute_z_score": 2.1781043927605417,
+            "sensors_above_2_std": 1,
+            "sensors_above_3_std": 0
+        },
+        {
+            "unit_number": 8,
+            "observed_cycles": 166,
+            "final_observed_cycle": 166,
+            "actual_rul": 95.0,
+            "lstm_predicted_rul": 154.4619140625,
+            "lstm_error": 59.4619140625,
+            "lstm_absolute_error": 59.4619140625,
+            "most_unusual_sensor": "sensor_12",
+            "largest_absolute_z_score": 1.1978677641224145,
+            "sensors_above_2_std": 0,
+            "sensors_above_3_std": 0
+        },
+        {
+            "unit_number": 83,
+            "observed_cycles": 73,
+            "final_observed_cycle": 73,
+            "actual_rul": 137.0,
+            "lstm_predicted_rul": 191.2208709716797,
+            "lstm_error": 54.22087097167969,
+            "lstm_absolute_error": 54.22087097167969,
+            "most_unusual_sensor": "sensor_11",
+            "largest_absolute_z_score": 1.277396145981816,
+            "sensors_above_2_std": 0,
+            "sensors_above_3_std": 0
+        },
+        {
+            "unit_number": 9,
+            "observed_cycles": 55,
+            "final_observed_cycle": 55,
+            "actual_rul": 111.0,
+            "lstm_predicted_rul": 162.1209716796875,
+            "lstm_error": 51.1209716796875,
+            "lstm_absolute_error": 51.1209716796875,
+            "most_unusual_sensor": "sensor_5",
+            "largest_absolute_z_score": 1.0,
+            "sensors_above_2_std": 0,
+            "sensors_above_3_std": 0
+        }
+    ]
+}

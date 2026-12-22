@@ -1,0 +1,58 @@
+{
+    "experiment": "Nested One-Class SVM validation",
+    "outer_folds": 6,
+    "inner_folds": 3,
+    "candidate_nu_values": [
+        0.01,
+        0.03,
+        0.05,
+        0.1,
+        0.15
+    ],
+    "features": [
+        "signal_mean",
+        "rms",
+        "standard_deviation",
+        "peak_to_peak",
+        "kurtosis",
+        "skewness",
+        "crest_factor",
+        "peak_amplitude"
+    ],
+    "selection_metric": "Mean inner balanced accuracy",
+    "tie_breaker": "Mean inner ROC-AUC, then smaller nu",
+    "outer_fold_mean_metrics": {
+        "accuracy": 0.9055555555555556,
+        "balanced_accuracy": 0.875,
+        "precision": 0.9722222222222223,
+        "recall": 0.9166666666666666,
+        "f1": 0.9372294372294373,
+        "roc_auc": 0.9666666666666667
+    },
+    "pooled_out_of_fold_metrics": {
+        "accuracy": 0.90625,
+        "balanced_accuracy": 0.8782051282051282,
+        "precision": 0.96,
+        "recall": 0.9230769230769231,
+        "f1": 0.9411764705882353,
+        "roc_auc": 0.967948717948718,
+        "true_negative": 5,
+        "false_positive": 1,
+        "false_negative": 2,
+        "true_positive": 24
+    },
+    "selected_nu_by_outer_fold": {
+        "1": 0.1,
+        "2": 0.01,
+        "3": 0.01,
+        "4": 0.01,
+        "5": 0.1,
+        "6": 0.01
+    },
+    "limitations": [
+        "Only six independent healthy bearings are available.",
+        "Outer test folds contain relatively few bearings.",
+        "Inner hyperparameter selection uses labelled validation bearings.",
+        "Results are specific to this dataset and evaluation design."
+    ]
+}

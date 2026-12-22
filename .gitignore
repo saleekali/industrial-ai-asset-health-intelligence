@@ -1,0 +1,36 @@
+@'
+# Python environment
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Large raw datasets
+data/raw/
+data/external/
+
+# Large model file (GitHub 100 MB limit)
+models/random_forest_fd001.joblib
+
+# Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+
+# Logs and temporary files
+*.log
+temp/
+tmp/
+
+# IDE and operating system
+.vscode/
+.DS_Store
+Thumbs.db
+'@ | Set-Content .gitignore

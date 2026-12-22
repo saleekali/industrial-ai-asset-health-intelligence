@@ -1,0 +1,28 @@
+{
+    "selected_nu": 0.01,
+    "candidate_results": {
+        "0.01": {
+            "mean_balanced_accuracy": 0.8773148148148149,
+            "mean_roc_auc": 0.9606481481481483
+        },
+        "0.03": {
+            "mean_balanced_accuracy": 0.8773148148148149,
+            "mean_roc_auc": 0.9606481481481483
+        },
+        "0.05": {
+            "mean_balanced_accuracy": 0.8773148148148149,
+            "mean_roc_auc": 0.9606481481481483
+        },
+        "0.1": {
+            "mean_balanced_accuracy": 0.8773148148148149,
+            "mean_roc_auc": 0.9606481481481483
+        },
+        "0.15": {
+            "mean_balanced_accuracy": 0.8148148148148149,
+            "mean_roc_auc": 0.9814814814814815
+        }
+    },
+    "training_healthy_bearings": 6,
+    "training_recordings": 480,
+    "interpretation": "Deployment refit selection results, not independent validation metrics."
+}

@@ -1,0 +1,128 @@
+{
+    "experiment": "Paderborn Random Forest fault diagnosis",
+    "recordings": 2559,
+    "independent_bearings": 32,
+    "feature_count": 29,
+    "features": [
+        "signal_mean",
+        "rms",
+        "standard_deviation",
+        "peak_amplitude",
+        "peak_to_peak",
+        "kurtosis",
+        "skewness",
+        "crest_factor",
+        "dominant_frequency_hz",
+        "spectral_centroid_hz",
+        "spectral_bandwidth_hz",
+        "spectral_entropy",
+        "total_spectral_power",
+        "band_power_0_500hz",
+        "band_power_ratio_0_500hz",
+        "band_power_500_1000hz",
+        "band_power_ratio_500_1000hz",
+        "band_power_1000_2000hz",
+        "band_power_ratio_1000_2000hz",
+        "band_power_2000_5000hz",
+        "band_power_ratio_2000_5000hz",
+        "band_power_5000_10000hz",
+        "band_power_ratio_5000_10000hz",
+        "band_power_10000_20000hz",
+        "band_power_ratio_10000_20000hz",
+        "band_power_20000_32000hz",
+        "band_power_ratio_20000_32000hz",
+        "band_power_32000_40000hz",
+        "band_power_ratio_32000_40000hz"
+    ],
+    "cross_validation": {
+        "method": "StratifiedKFold on unique bearing IDs",
+        "folds": 3,
+        "random_state": 42
+    },
+    "model": {
+        "type": "RandomForestClassifier",
+        "n_estimators": 500,
+        "max_features": "sqrt",
+        "min_samples_leaf": 2,
+        "class_weight": "balanced_subsample"
+    },
+    "evaluation_unit": "Bearing-level mean probability aggregation",
+    "pooled_bearing_metrics": {
+        "accuracy": 0.625,
+        "balanced_accuracy": 0.5928030303030304,
+        "macro_precision": 0.7378472222222223,
+        "macro_recall": 0.5928030303030304,
+        "macro_f1": 0.6190476190476191
+    },
+    "confusion_matrix": [
+        [
+            5,
+            0,
+            1,
+            0
+        ],
+        [
+            0,
+            9,
+            3,
+            0
+        ],
+        [
+            1,
+            5,
+            5,
+            0
+        ],
+        [
+            0,
+            2,
+            0,
+            1
+        ]
+    ],
+    "classification_report": {
+        "healthy": {
+            "precision": 0.8333333333333334,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.8333333333333334,
+            "support": 6.0
+        },
+        "outer_race": {
+            "precision": 0.5625,
+            "recall": 0.75,
+            "f1-score": 0.6428571428571429,
+            "support": 12.0
+        },
+        "inner_race": {
+            "precision": 0.5555555555555556,
+            "recall": 0.45454545454545453,
+            "f1-score": 0.5,
+            "support": 11.0
+        },
+        "combined_inner_outer": {
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.5,
+            "support": 3.0
+        },
+        "accuracy": 0.625,
+        "macro avg": {
+            "precision": 0.7378472222222223,
+            "recall": 0.5928030303030304,
+            "f1-score": 0.6190476190476191,
+            "support": 32.0
+        },
+        "weighted avg": {
+            "precision": 0.6519097222222222,
+            "recall": 0.625,
+            "f1-score": 0.6160714285714286,
+            "support": 32.0
+        }
+    },
+    "limitations": [
+        "Only three independent bearings belong to the combined fault class.",
+        "The evaluation uses three-fold bearing-level cross-validation.",
+        "Results are internal cross-validation, not external validation.",
+        "Feature importance indicates model reliance, not causality."
+    ]
+}

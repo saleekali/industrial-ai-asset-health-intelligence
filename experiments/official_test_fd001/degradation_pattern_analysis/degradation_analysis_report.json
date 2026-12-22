@@ -1,0 +1,78 @@
+{
+    "dataset": "NASA C-MAPSS FD001",
+    "investigated_engines": [
+        67,
+        78,
+        8,
+        83,
+        9
+    ],
+    "window_size": 30,
+    "training_window_stride": 5,
+    "training_reference": "Sensor slope distributions calculated from 30-cycle windows of training engines.",
+    "comparison_method": "Each test engine's final 30-cycle sensor slope is compared with the corresponding training-window slope distribution.",
+    "limitations": [
+        "Training windows overlap and are not independent samples.",
+        "Reference slopes are pooled across operating conditions.",
+        "Slope z-scores are descriptive, not causal evidence.",
+        "The five engines were selected based on their observed official test prediction errors.",
+        "Official RUL labels are not used in sensor calculations."
+    ],
+    "engine_summary": [
+        {
+            "unit_number": 67,
+            "actual_rul": 77.0,
+            "lstm_predicted_rul": 182.60830688476562,
+            "lstm_absolute_error": 105.60830688476562,
+            "observed_cycles": 71,
+            "most_unusual_trend_sensor": "sensor_15",
+            "largest_slope_z_score": 2.232240101626041,
+            "sensors_above_2_std": 1,
+            "sensors_above_3_std": 0
+        },
+        {
+            "unit_number": 78,
+            "actual_rul": 107.0,
+            "lstm_predicted_rul": 167.3170166015625,
+            "lstm_absolute_error": 60.3170166015625,
+            "observed_cycles": 72,
+            "most_unusual_trend_sensor": "sensor_20",
+            "largest_slope_z_score": 2.039630337469621,
+            "sensors_above_2_std": 1,
+            "sensors_above_3_std": 0
+        },
+        {
+            "unit_number": 8,
+            "actual_rul": 95.0,
+            "lstm_predicted_rul": 154.4619140625,
+            "lstm_absolute_error": 59.4619140625,
+            "observed_cycles": 166,
+            "most_unusual_trend_sensor": "sensor_20",
+            "largest_slope_z_score": 0.904994212029408,
+            "sensors_above_2_std": 0,
+            "sensors_above_3_std": 0
+        },
+        {
+            "unit_number": 83,
+            "actual_rul": 137.0,
+            "lstm_predicted_rul": 191.2208709716797,
+            "lstm_absolute_error": 54.22087097167969,
+            "observed_cycles": 73,
+            "most_unusual_trend_sensor": "sensor_7",
+            "largest_slope_z_score": 1.9110744199496243,
+            "sensors_above_2_std": 0,
+            "sensors_above_3_std": 0
+        },
+        {
+            "unit_number": 9,
+            "actual_rul": 111.0,
+            "lstm_predicted_rul": 162.1209716796875,
+            "lstm_absolute_error": 51.1209716796875,
+            "observed_cycles": 55,
+            "most_unusual_trend_sensor": "sensor_4",
+            "largest_slope_z_score": 1.5706772951346601,
+            "sensors_above_2_std": 0,
+            "sensors_above_3_std": 0
+        }
+    ]
+}

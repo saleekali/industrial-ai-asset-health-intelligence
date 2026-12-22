@@ -1,0 +1,30 @@
+{
+    "dataset": "NASA C-MAPSS FD001 official test set",
+    "evaluation_type": "Independent official test evaluation",
+    "test_engines": 100,
+    "prediction_policy": "Negative RUL predictions clipped to zero for reported metrics. Raw predictions are retained in the CSV.",
+    "training_policy": "Existing saved models evaluated without retraining or tuning on the official test set.",
+    "models": {
+        "Random Forest": {
+            "sample_count": 100,
+            "mae": 23.113771143301143,
+            "rmse": 33.46155559603492,
+            "nasa_score": 228247.01983575278,
+            "mean_nasa_score": 2282.470198357528
+        },
+        "XGBoost": {
+            "sample_count": 100,
+            "mae": 25.521796457767486,
+            "rmse": 35.52354492447907,
+            "nasa_score": 144549.27621912284,
+            "mean_nasa_score": 1445.4927621912284
+        },
+        "LSTM": {
+            "sample_count": 100,
+            "mae": 18.14661009788513,
+            "rmse": 25.442039748702832,
+            "nasa_score": 40804.81177670371,
+            "mean_nasa_score": 408.0481177670371
+        }
+    }
+}

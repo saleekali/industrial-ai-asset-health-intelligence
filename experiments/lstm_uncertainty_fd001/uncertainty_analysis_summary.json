@@ -1,0 +1,56 @@
+{
+    "dataset": "NASA C-MAPSS FD001",
+    "model": "Two-layer LSTM with MC Dropout",
+    "device": "cuda",
+    "mc_samples": 100,
+    "validation_calibration": {
+        "method": "Uncertainty-scaled split conformal",
+        "calibration_cycle": 100,
+        "calibration_engines": 20,
+        "calibration_multipliers": {
+            "0.9": 2.5929160320508577,
+            "0.95": 3.456838666179169
+        }
+    },
+    "official_test": {
+        "engines": 100,
+        "mae": 18.009038362503052,
+        "rmse": 25.134251407124413,
+        "mean_prediction_uncertainty": 12.07335090637207,
+        "median_prediction_uncertainty": 12.413022994995117
+    },
+    "interval_metrics": [
+        {
+            "nominal_coverage": 0.9,
+            "observed_coverage": 0.92,
+            "mean_interval_width": 62.610374450683594,
+            "median_interval_width": 64.37185668945312,
+            "calibration_multiplier": 2.5929160320508577,
+            "covered_engines": 92,
+            "total_engines": 100
+        },
+        {
+            "nominal_coverage": 0.95,
+            "observed_coverage": 0.95,
+            "mean_interval_width": 83.47125244140625,
+            "median_interval_width": 85.81964111328125,
+            "calibration_multiplier": 3.456838666179169,
+            "covered_engines": 95,
+            "total_engines": 100
+        }
+    ],
+    "uncertainty_error_relationship": {
+        "spearman_correlation": 0.6212541254125412,
+        "spearman_p_value": 5.333861561153016e-12,
+        "mean_uncertainty": 12.07335090637207,
+        "median_uncertainty": 12.413022994995117,
+        "mean_absolute_error": 18.009038362503052
+    },
+    "methodological_limitations": [
+        "Calibration uses validation predictions at cycle 100, whereas official test predictions use each engine's final observed cycle.",
+        "There are only 20 validation calibration engines, so interval calibration is statistically limited.",
+        "MC Dropout standard deviation measures variation across stochastic forward passes; it is not a complete measure of predictive uncertainty.",
+        "Official test labels are used only for final evaluation and error analysis.",
+        "Observed test coverage does not guarantee future coverage under distribution shift."
+    ]
+}

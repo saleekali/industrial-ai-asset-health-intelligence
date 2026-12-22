@@ -1,0 +1,28 @@
+{
+    "dataset": "NASA C-MAPSS FD001",
+    "model": "LSTM",
+    "best_epoch": 5,
+    "epochs_completed": 13,
+    "sequence_length": 30,
+    "input_features": 20,
+    "training_engines": 80,
+    "validation_engines": 20,
+    "training_sequences": 14241,
+    "validation_sequences": 3490,
+    "validation_loss": 585.046172806595,
+    "cycle_level_validation": {
+        "sample_count": 3490,
+        "mae": 17.091131065909707,
+        "rmse": 24.18772766133601,
+        "nasa_score": 94597.0356089214,
+        "mean_nasa_score": 27.10516779625255
+    },
+    "fixed_cycle_100_validation": {
+        "sample_count": 20,
+        "mae": 16.80385684967041,
+        "rmse": 20.74286886764014,
+        "nasa_score": 176.2562217348714,
+        "mean_nasa_score": 8.812811086743569
+    },
+    "evaluation_note": "Held-out engine validation. Fixed cycle 100 results are not the official NASA test benchmark."
+}
