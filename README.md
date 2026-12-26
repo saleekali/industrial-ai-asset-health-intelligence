@@ -4,9 +4,13 @@
 
 An integrated predictive maintenance platform combining Remaining Useful Life (RUL) estimation, bearing anomaly detection, fault diagnosis, Explainable AI and industrial IoT data connectivity.
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.13-blue?logo=python](https://img.shields.io/badge/Python-3.13-blue?logo=python)" alt="Python"/>   \<img src="[https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi)" alt="FastAPI"/>   \<img src="[https://img.shields.io/badge/Next.js-Frontend-black?logo=next.js](https://img.shields.io/badge/Next.js-Frontend-black?logo=next.js)" alt="Next.js"/>   \<img src="[https://img.shields.io/badge/PyTorch-Deep%20Learning-ee4c2c?logo=pytorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-ee4c2c?logo=pytorch)" alt="PyTorch"/>   \<img src="[https://img.shields.io/badge/Tests-61%20Passed-success](https://img.shields.io/badge/Tests-61%20Passed-success)" alt="Tests"/> \</p>
+![Python](https://img.shields.io/badge/Python-3.13-blue?logo=python)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi)
+![Next.js](https://img.shields.io/badge/Next.js-Frontend-black?logo=next.js)
+![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-ee4c2c?logo=pytorch)
+![Tests](https://img.shields.io/badge/Tests-61%20Passed-success)
 
-\<p align="center">   \<a href="[https://github.com/saleekali/industrial-ai-asset-health-intelligence](https://github.com/saleekali/industrial-ai-asset-health-intelligence)">GitHub Repository\</a> \</p>
+**GitHub Repository:** [Industrial AI – Asset Health Intelligence](https://github.com/saleekali/industrial-ai-asset-health-intelligence)
 
 ---
 
@@ -31,37 +35,35 @@ The objective is to demonstrate an end-to-end predictive maintenance research pl
 
 The main dashboard provides an overview of registered assets, machine operating status, condition warnings, sensor activity and available AI services.
 
-
+![Main Dashboard](reports/screenshots/main-dashboard.png)
 
 ### Predictive Maintenance – RUL Prediction
 
 The predictive maintenance interface accepts NASA C-MAPSS engine-cycle data and provides Remaining Useful Life estimates using the integrated prediction models.
 
-
+![Predictive Maintenance](reports/screenshots/predictive-maintenance.png)
 
 ### Bearing Fault and Anomaly Diagnostics
 
 The diagnostics interface accepts Paderborn MATLAB vibration recordings and provides anomaly detection and fault diagnosis through the deployed models.
 
-
+![Bearing Diagnostics](reports/screenshots/diagnostics-page.png)
 
 ### Live Industrial Machine Monitoring
 
 The industrial monitoring interface displays machine readings received through the industrial data ingestion API.
 
-
+![Industrial Monitoring](reports/screenshots/industrial-monitoring.png)
 
 ## 3. Key Features
 
 ### Predictive Maintenance
-
 - LSTM-based Remaining Useful Life prediction.
 - Random Forest and XGBoost regression baselines.
 - Engine degradation and sensor trend analysis.
 - Model comparison using MAE, RMSE and NASA scoring.
 
 ### Bearing Health Intelligence
-
 - Vibration signal processing.
 - Statistical and frequency-domain feature extraction.
 - Bearing anomaly detection using One-Class SVM.
@@ -69,14 +71,12 @@ The industrial monitoring interface displays machine readings received through t
 - Comparative investigation of Random Forest, XGBoost and 1D CNN.
 
 ### Explainable Artificial Intelligence
-
 - SHAP global feature importance.
 - Local prediction explanations.
 - Feature contribution analysis.
 - Interpretation of sensor-related model behaviour.
 
 ### Industrial Connectivity
-
 - MQTT sensor data publishing and ingestion.
 - OPC UA client integration with a simulated server.
 - FastAPI sensor ingestion endpoints.
@@ -84,7 +84,6 @@ The industrial monitoring interface displays machine readings received through t
 - Industrial machine monitoring and historical readings.
 
 ### Web Application
-
 - Interactive Next.js dashboard.
 - Predictive maintenance interface.
 - Bearing diagnostics interface.
@@ -129,24 +128,24 @@ flowchart TB
 
 ### Technology Stack
 
-| Layer                    | Technologies               |
-| ------------------------ | -------------------------- |
-| Programming              | Python                     |
-| Data Processing          | Pandas, NumPy              |
-| Signal Processing        | SciPy                      |
-| Machine Learning         | Scikit-learn, XGBoost      |
-| Deep Learning            | PyTorch                    |
-| Explainable AI           | SHAP                       |
-| Backend                  | FastAPI                    |
-| Frontend                 | Next.js, React, TypeScript |
-| UI Styling               | Tailwind CSS               |
-| Visualisation            | Recharts                   |
-| Database                 | PostgreSQL, TimescaleDB    |
-| Messaging                | MQTT, Mosquitto            |
-| Industrial Communication | OPC UA, asyncua            |
-| Testing                  | Pytest                     |
-| Infrastructure           | Docker Compose             |
-| Version Control          | Git, GitHub                |
+| Layer | Technologies |
+|---|---|
+| Programming | Python |
+| Data Processing | Pandas, NumPy |
+| Signal Processing | SciPy |
+| Machine Learning | Scikit-learn, XGBoost |
+| Deep Learning | PyTorch |
+| Explainable AI | SHAP |
+| Backend | FastAPI |
+| Frontend | Next.js, React, TypeScript |
+| UI Styling | Tailwind CSS |
+| Visualisation | Recharts |
+| Database | PostgreSQL, TimescaleDB |
+| Messaging | MQTT, Mosquitto |
+| Industrial Communication | OPC UA, asyncua |
+| Testing | Pytest |
+| Infrastructure | Docker Compose |
+| Version Control | Git, GitHub |
 
 ## 5. Research Datasets
 
@@ -156,20 +155,17 @@ flowchart TB
 
 The FD001 subset contains simulated turbofan engine run-to-failure trajectories and multivariate sensor measurements.
 
-Dataset characteristics:
-
-| Characteristic          |  Value |
-| ----------------------- | -----: |
-| Training trajectories   | 20,631 |
-| Test trajectories       | 13,096 |
-| Training engines        |    100 |
-| Test engines            |    100 |
-| RUL ground-truth values |    100 |
-| Operating conditions    |      1 |
-| Fault modes             |      1 |
+| Characteristic | Value |
+|---|---:|
+| Training trajectories | 20,631 |
+| Test trajectories | 13,096 |
+| Training engines | 100 |
+| Test engines | 100 |
+| RUL ground-truth values | 100 |
+| Operating conditions | 1 |
+| Fault modes | 1 |
 
 Models developed:
-
 - Random Forest Regressor.
 - XGBoost Regressor.
 - LSTM neural network.
@@ -182,16 +178,14 @@ The LSTM model uses sequential sensor data and was evaluated against traditional
 
 The project processes vibration recordings from the Paderborn University Bearing Data Center.
 
-Dataset processing summary:
-
-| Characteristic                  | Value |
-| ------------------------------- | ----: |
-| Independent bearings            |    32 |
-| Recordings identified           | 2,560 |
-| Successfully parsed recordings  | 2,559 |
-| Unusual MAT-file parsing issues |     1 |
-| Extracted features              |    29 |
-| Operating conditions            |     4 |
+| Characteristic | Value |
+|---|---:|
+| Independent bearings | 32 |
+| Recordings identified | 2,560 |
+| Successfully parsed recordings | 2,559 |
+| Unusual MAT-file parsing issues | 1 |
+| Extracted features | 29 |
+| Operating conditions | 4 |
 
 The processed feature dataset contains 2,559 recordings and 39 columns, including metadata and extracted features.
 
@@ -212,11 +206,11 @@ The two datasets represent different equipment types and are processed through s
 
 Held-out test results:
 
-| Model         |         MAE |        RMSE | Mean NASA Score |
-| ------------- | ----------: | ----------: | --------------: |
-| Random Forest |     23.1138 |     33.4616 |      2,282.4702 |
-| XGBoost       |     25.5218 |     35.5235 |      1,445.4928 |
-| LSTM          | **18.1466** | **25.4420** |    **408.0481** |
+| Model | MAE | RMSE | Mean NASA Score |
+|---|---:|---:|---:|
+| Random Forest | 23.1138 | 33.4616 | 2,282.4702 |
+| XGBoost | 25.5218 | 35.5235 | 1,445.4928 |
+| **LSTM** | **18.1466** | **25.4420** | **408.0481** |
 
 **Main finding:** The LSTM achieved the strongest performance among the evaluated models on the held-out FD001 test set.
 
@@ -226,21 +220,21 @@ The NASA scoring function penalises late RUL predictions more heavily than early
 
 The selected One-Class SVM anomaly detection approach was evaluated using nested bearing-level cross-validation.
 
-| Metric            | Result |
-| ----------------- | -----: |
-| Accuracy          | 90.63% |
+| Metric | Result |
+|---|---:|
+| Accuracy | 90.63% |
 | Balanced Accuracy | 87.82% |
-| Precision         | 96.00% |
-| Recall            | 92.31% |
-| F1-score          | 94.12% |
-| ROC-AUC           | 96.79% |
+| Precision | 96.00% |
+| Recall | 92.31% |
+| F1-score | 94.12% |
+| ROC-AUC | 96.79% |
 
 Confusion matrix:
 
-|                | Predicted Healthy | Predicted Damaged |
-| -------------- | ----------------: | ----------------: |
-| Actual Healthy |                 5 |                 1 |
-| Actual Damaged |                 2 |                24 |
+| | Predicted Healthy | Predicted Damaged |
+|---|---:|---:|
+| Actual Healthy | 5 | 1 |
+| Actual Damaged | 2 | 24 |
 
 These results represent internal cross-validation performance, not independent external validation.
 
@@ -248,11 +242,11 @@ These results represent internal cross-validation performance, not independent e
 
 The bearing-level three-fold cross-validation comparison produced the following results:
 
-| Model         | Accuracy | Balanced Accuracy | Macro F1 |
-| ------------- | -------: | ----------------: | -------: |
-| Random Forest |   62.50% |            59.28% |   61.90% |
-| XGBoost       |   53.13% |                 — |        — |
-| 1D CNN        |   53.13% |            50.76% |   50.91% |
+| Model | Accuracy | Balanced Accuracy | Macro F1 |
+|---|---:|---:|---:|
+| Random Forest | 62.50% | 59.28% | 61.90% |
+| XGBoost | 53.13% | — | — |
+| 1D CNN | 53.13% | 50.76% | 50.91% |
 
 The Random Forest achieved the strongest accuracy among these evaluated models. However, the results also show that fault classification remains challenging, particularly for underrepresented fault classes.
 
@@ -288,18 +282,18 @@ The FastAPI application exposes prediction, explainability and industrial data e
 
 ### Main Endpoints
 
-| Method | Endpoint                                     | Purpose                      |
-| ------ | -------------------------------------------- | ---------------------------- |
-| GET    | `/health`                                    | Application health checks    |
-| GET    | `/models`                                    | Available model information  |
-| POST   | `/predict/rul`                               | RUL prediction               |
-| POST   | `/explain/rul`                               | RUL model explanation        |
-| POST   | `/predict/anomaly`                           | Bearing anomaly prediction   |
-| POST   | `/predict/fault`                             | Bearing fault classification |
-| POST   | `/industrial/machines/readings`              | Ingest machine readings      |
-| GET    | `/industrial/machines`                       | List monitored machines      |
-| GET    | `/industrial/machines/{machine_id}/readings` | Retrieve historical readings |
-| GET    | `/industrial/machines/{machine_id}/latest`   | Retrieve latest reading      |
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/health` | Application health checks |
+| GET | `/models` | Available model information |
+| POST | `/predict/rul` | RUL prediction |
+| POST | `/explain/rul` | RUL model explanation |
+| POST | `/predict/anomaly` | Bearing anomaly prediction |
+| POST | `/predict/fault` | Bearing fault classification |
+| POST | `/industrial/machines/readings` | Ingest machine readings |
+| GET | `/industrial/machines` | List monitored machines |
+| GET | `/industrial/machines/{machine_id}/readings` | Retrieve historical readings |
+| GET | `/industrial/machines/{machine_id}/latest` | Retrieve latest reading |
 
 ## 9. Industrial IoT Connectivity
 
@@ -355,11 +349,7 @@ Industrial-AI-Asset-Health-Intelligence/
 │   └── mosquitto/             # MQTT broker configuration
 │
 ├── docs/
-│   ├── datasets/
-│   └── research/
-│
 ├── experiments/               # Evaluation outputs and analysis
-│
 ├── models/                    # Trained model artifacts
 │
 ├── reports/
@@ -380,7 +370,7 @@ Industrial-AI-Asset-Health-Intelligence/
 │   ├── preprocessing/
 │   └── rul_prediction/
 │
-├── tests/                     # Automated tests
+├── tests/
 ├── test-results/
 ├── docker-compose.yml
 ├── requirements.txt
@@ -533,7 +523,7 @@ Documentation, final deployment and presentation preparation remain part of the 
 
 **Saleek Ali Vallikkad**
 
-M.Sc. Data Science
+M.Sc. Data Science  
 University of Europe for Applied Sciences, Germany
 
 GitHub: [saleekali](https://github.com/saleekali)
