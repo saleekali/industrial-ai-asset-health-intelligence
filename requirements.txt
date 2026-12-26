@@ -1,7 +1,6 @@
 
 # ==========================================
 # Industrial AI - Asset Health Intelligence
-# Production backend dependencies
 # ==========================================
 
 # Core data processing
@@ -15,7 +14,7 @@ scikit-learn
 xgboost
 joblib
 
-# Deep learning - CPU only for free cloud deployment
+# Deep learning - CPU deployment
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.6.0+cpu
 
@@ -26,6 +25,7 @@ shap
 fastapi
 uvicorn[standard]
 pydantic
+python-multipart
 
 # Industrial connectivity
 psycopg[binary]>=3.2,<4
