@@ -29,6 +29,22 @@ The platform also integrates SHAP-based model explainability, a FastAPI inferenc
 
 The two research datasets represent different equipment systems and are processed through separate modelling pipelines.
 
+## Application Screenshots
+
+Explore the main interfaces of the Industrial AI – Asset Health Intelligence platform.
+
+### Fleet Command Centre
+![Main Dashboard](reports/screenshots/main-dashboard.png)
+
+### Predictive Maintenance – RUL Prediction
+![Predictive Maintenance](reports/screenshots/predictive-maintenance.png)
+
+### Bearing Fault and Anomaly Diagnostics
+![Diagnostics](reports/screenshots/diagnostics-page.png)
+
+### Live Industrial Machine Monitoring
+![Industrial Monitoring](reports/screenshots/industrial-monitoring.png)
+
 ## 2. Key Features
 
 ### Predictive Maintenance
