@@ -1,420 +1,525 @@
-# Industrial AI
-## Explainable AI-Based Predictive Maintenance for Industrial Equipment Using Machine Learning and Deep Learning
+# Industrial AI – Asset Health Intelligence
 
-**Project Name:** Industrial AI – Intelligent Asset Health Monitoring and Predictive Maintenance
+### Explainable AI-Based Predictive Maintenance Using Machine Learning and Deep Learning
 
-**Project Domain:** Machine Learning | Deep Learning | Predictive Analytics | Explainable AI
+An integrated predictive maintenance platform combining Remaining Useful Life (RUL) estimation, bearing anomaly detection, fault diagnosis, explainable AI and industrial IoT data connectivity.
 
-**Application Type:** Intelligent Predictive Maintenance Web Application
+[![Python](https://img.shields.io/badge/Python-3.13-blue)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)](https://fastapi.tiangolo.com/)
+[![Next.js](https://img.shields.io/badge/Frontend-Next.js-black)](https://nextjs.org/)
+[![PyTorch](https://img.shields.io/badge/Deep%20Learning-PyTorch-ee4c2c)](https://pytorch.org/)
+[![Tests](https://img.shields.io/badge/Tests-61%20Passed-success)](#testing)
+[![License](https://img.shields.io/badge/License-See%20Dataset%20Terms-lightgrey)](#datasets-and-attribution)
 
-**Project Status:** In Development
+**Repository:** https://github.com/saleekali/industrial-ai-asset-health-intelligence
 
 ---
 
 ## 1. Project Overview
 
-Industrial AI is an advanced machine learning and deep learning project focused on developing an intelligent predictive maintenance system for industrial equipment.
+Industrial AI – Asset Health Intelligence is a machine learning and deep learning platform developed to investigate and demonstrate predictive maintenance techniques for industrial equipment.
 
-Traditional maintenance approaches often depend on scheduled inspections or reactive maintenance after equipment failure. These approaches can result in unexpected downtime, operational inefficiencies and increased maintenance costs.
+The system analyses equipment sensor measurements and vibration signals to support three main tasks:
 
-This project investigates how artificial intelligence can support predictive maintenance by analysing equipment sensor measurements and vibration signals to identify abnormal operating behaviour, diagnose potential faults and estimate the Remaining Useful Life (RUL) of equipment.
+- **Remaining Useful Life Prediction:** Estimating the remaining useful life of turbofan engines using NASA C-MAPSS FD001.
+- **Bearing Anomaly Detection:** Identifying abnormal bearing behaviour using vibration-derived features from the Paderborn University Bearing Dataset.
+- **Bearing Fault Diagnosis:** Classifying bearing fault conditions using machine learning models.
 
-The proposed system incorporates machine learning, deep learning and Explainable Artificial Intelligence (XAI) to develop predictive models whose outputs can be evaluated and interpreted.
+The platform also integrates SHAP-based model explainability, a FastAPI inference backend, interactive dashboards, persistent industrial sensor data storage and simulated MQTT and OPC UA connectivity.
 
-The project will also include a web-based application through which users can interact with the developed models and explore equipment health analysis and predictions.
+The two research datasets represent different equipment systems and are processed through separate modelling pipelines.
 
-## 2. Problem Statement
+## 2. Key Features
 
-Industrial equipment operates under different operating conditions and can gradually develop mechanical faults and performance degradation.
+### Predictive Maintenance
+- LSTM-based Remaining Useful Life prediction.
+- Random Forest and XGBoost regression baselines.
+- Engine degradation and sensor trend analysis.
+- Model comparison using MAE, RMSE and NASA scoring.
 
-Identifying these problems before equipment failure is challenging because equipment generates complex sensor measurements and vibration signals that require systematic analysis.
+### Bearing Health Intelligence
+- Vibration signal processing.
+- Statistical and frequency-domain feature extraction.
+- Bearing anomaly detection using One-Class SVM.
+- Bearing fault classification using Random Forest.
+- Comparative investigation of Random Forest, XGBoost and 1D CNN.
 
-The project addresses this challenge by investigating data-driven approaches for:
+### Explainable AI
+- SHAP global feature importance.
+- Local prediction explanations.
+- Feature contribution analysis.
+- Interpretation of sensor-related model behaviour.
 
-- Detecting abnormal equipment behaviour.
-- Identifying potential equipment faults.
-- Estimating equipment degradation and Remaining Useful Life.
-- Explaining the factors influencing machine learning predictions.
+### Industrial Connectivity
+- MQTT-based sensor data publishing and ingestion.
+- OPC UA client integration with a simulated server.
+- FastAPI sensor ingestion endpoints.
+- TimescaleDB-backed persistent storage.
+- Industrial machine monitoring and historical readings.
 
-The objective is to develop and evaluate an intelligent predictive maintenance framework using established research datasets.
+### Web Application
+- Interactive Next.js dashboard.
+- Predictive maintenance interface.
+- Diagnostics and monitoring pages.
+- FastAPI backend integration.
+- Visualisation of machine health and sensor readings.
 
-## 3. Aim and Objectives
+## 3. System Architecture
 
-### Main Aim
+The project uses separate research pipelines for NASA C-MAPSS and Paderborn bearing data. Their results are integrated through a common application layer.
 
-To design, develop and evaluate an explainable machine learning-based predictive maintenance system capable of detecting equipment anomalies, diagnosing faults and estimating the Remaining Useful Life of industrial equipment.
+```text
+              RESEARCH DATASETS
+                      |
+          +-----------+-----------+
+          |                       |
+          v                       v
+    NASA C-MAPSS             Paderborn Bearing
+       FD001                     Dataset
+          |                       |
+          v                       v
+   Data Processing          Signal Processing
+   Feature Engineering      Feature Extraction
+          |                       |
+          v                       v
+   RUL Prediction           Anomaly Detection
+   RF / XGBoost / LSTM      One-Class SVM
+          |                       |
+          |                  Fault Diagnosis
+          |                  Random Forest
+          |                       |
+          +-----------+-----------+
+                      |
+                      v
+              Model Evaluation
+                      |
+                      v
+              Explainable AI
+                   SHAP
+                      |
+                      v
+                FastAPI Backend
+                      |
+          +-----------+-----------+
+          |                       |
+          v                       v
+   Next.js Frontend          Industrial Data
+   Web Dashboard             Ingestion API
+                                  |
+                      +-----------+-----------+
+                      |           |           |
+                      v           v           v
+                  MQTT Broker  OPC UA    Sensor Simulator
+                      |         Client
+                      +-----------+-----------+
+                                  |
+                                  v
+                              TimescaleDB
+```
 
-### Research Objectives
+### Technology Stack
 
-1. Investigate existing predictive maintenance approaches and relevant research.
-2. Acquire and analyse publicly available industrial equipment datasets.
-3. Perform data preprocessing, signal processing and feature engineering.
-4. Develop machine learning models for equipment anomaly detection.
-5. Develop classification models for equipment fault diagnosis.
-6. Investigate deep learning approaches for vibration-based fault identification.
-7. Develop predictive models for Remaining Useful Life estimation.
-8. Apply Explainable AI techniques to interpret model predictions.
-9. Evaluate and compare the developed models using appropriate performance metrics.
-10. Develop an interactive web application to demonstrate the predictive maintenance system.
+| Layer | Technologies |
+|---|---|
+| Programming | Python |
+| Data Processing | Pandas, NumPy |
+| Signal Processing | SciPy |
+| Machine Learning | Scikit-learn, XGBoost |
+| Deep Learning | PyTorch |
+| Explainable AI | SHAP |
+| Backend | FastAPI |
+| Frontend | Next.js, React, TypeScript |
+| UI Styling | Tailwind CSS |
+| Visualisation | Recharts |
+| Database | PostgreSQL, TimescaleDB |
+| Messaging | MQTT, Mosquitto |
+| Industrial Communication | OPC UA, asyncua |
+| Testing | Pytest |
+| Infrastructure | Docker Compose |
+| Version Control | Git, GitHub |
 
 ## 4. Research Datasets
 
-The project will use two established research datasets representing different equipment systems.
+### 4.1 NASA C-MAPSS FD001
 
-### 4.1 Paderborn University Bearing Dataset
+**Purpose:** Turbofan engine degradation modelling and Remaining Useful Life estimation.
 
-**Research Application:** Bearing condition monitoring and fault diagnosis.
+The FD001 subset contains simulated turbofan engine run-to-failure trajectories and multivariate sensor measurements.
 
-**Proposed Uses:**
-- Vibration signal analysis.
-- Signal preprocessing and transformation.
-- Statistical and frequency-domain feature extraction.
-- Bearing condition classification.
-- Anomaly detection.
-- Deep learning-based fault diagnosis.
+Dataset characteristics:
 
-**Dataset Source:**
+- Training trajectories: 20,631 rows.
+- Test trajectories: 13,096 rows.
+- Training engines: 100.
+- Test engines: 100.
+- RUL ground-truth values: 100.
+- Operating conditions: 1.
+- Fault modes: 1.
 
-https://mb.uni-paderborn.de/en/kat/research/bearing-datacenter
+Models developed:
+- Random Forest Regressor.
+- XGBoost Regressor.
+- LSTM neural network.
 
-**Dataset Attribution and Licensing:**
+The LSTM model uses sequential sensor data and was evaluated against the traditional machine learning baselines.
 
-The dataset documentation and applicable licence terms will be reviewed before downloading and using the data. The applicable Creative Commons Attribution-NonCommercial 4.0 terms require attribution and restrict commercial use.
+### 4.2 Paderborn University Bearing Dataset
 
-### 4.2 NASA C-MAPSS Dataset
+**Purpose:** Bearing condition monitoring, anomaly detection and fault diagnosis.
 
-**Research Application:** Turbofan engine degradation modelling and Remaining Useful Life prediction.
+The project processes vibration recordings from the Paderborn University Bearing Data Center.
 
-**Proposed Uses:**
-- Multivariate sensor analysis.
-- Engine degradation analysis.
-- Time-series preprocessing.
-- Feature selection and engineering.
-- Remaining Useful Life estimation.
-- Regression and deep learning model comparison.
+Dataset processing summary:
 
-**Dataset Source:**
+- 32 independent bearings.
+- 2,560 recordings identified.
+- 2,559 successfully parsed recordings.
+- 1 unusual MAT-file parsing issue documented.
+- 29 extracted features.
+- Four operating conditions.
 
-https://data.nasa.gov/
+The processed feature dataset contains 2,559 recordings and 39 columns, including metadata and extracted features.
 
-**Dataset Reference:** NASA C-MAPSS Turbofan Engine Degradation Simulation Data.
+The project evaluates bearing-level performance using bearing-aware cross-validation to avoid treating recordings from the same bearing as independent test subjects.
 
-The project will initially investigate the FD001 subset before considering more complex subsets.
+### Dataset Sources
 
-### Dataset Integration Strategy
+- [NASA C-MAPSS Turbofan Engine Degradation Dataset](https://data.nasa.gov/)
+- [Paderborn University Bearing Data Center](https://mb.uni-paderborn.de/en/kat/research/bearing-datacenter)
 
-The Paderborn and NASA C-MAPSS datasets represent different equipment types and physical systems.
+Dataset attribution and applicable licence conditions must be respected. NASA C-MAPSS is a simulated degradation benchmark, and the Paderborn dataset represents laboratory bearing measurements.
 
-Therefore, they will be processed and modelled through separate pipelines rather than artificially combined into one dataset.
+## 5. Experimental Results
 
-The results will be compared at the methodology and model-evaluation level where appropriate.
+### 5.1 NASA C-MAPSS FD001 – RUL Prediction
 
-## 5. Proposed System Modules
+Held-out test results:
 
-### Module 1: Data Engineering and Signal Processing
+| Model | MAE | RMSE | Mean NASA Score |
+|---|---:|---:|---:|
+| Random Forest | 23.1138 | 33.4616 | 2,282.4702 |
+| XGBoost | 25.5218 | 35.5235 | 1,445.4928 |
+| LSTM | **18.1466** | **25.4420** | **408.0481** |
 
-- Dataset acquisition and validation.
-- Data quality assessment.
-- Missing-value and duplicate analysis where applicable.
-- Vibration signal processing.
-- Statistical and frequency-domain feature extraction.
-- Exploratory Data Analysis.
+**Main finding:** The LSTM achieved the strongest performance among the evaluated models on the held-out FD001 test set.
 
-### Module 2: Anomaly Detection
+The NASA scoring function penalises late RUL predictions more heavily than early predictions. Lower scores indicate better performance.
 
-Investigate methods for identifying unusual equipment behaviour.
+### 5.2 Paderborn – Bearing Anomaly Detection
 
-Proposed algorithms:
-- Isolation Forest.
-- One-Class Support Vector Machine.
-- Autoencoder-based anomaly detection.
+The selected One-Class SVM anomaly detection approach was evaluated using nested bearing-level cross-validation.
 
-### Module 3: Equipment Fault Diagnosis
+| Metric | Result |
+|---|---:|
+| Accuracy | 90.63% |
+| Balanced Accuracy | 87.82% |
+| Precision | 96.00% |
+| Recall | 92.31% |
+| F1-score | 94.12% |
+| ROC-AUC | 96.79% |
 
-Develop models to classify equipment conditions and identify faults.
+Confusion matrix:
 
-Proposed algorithms:
-- Random Forest.
-- XGBoost.
-- One-dimensional Convolutional Neural Network (1D CNN).
+| | Predicted Healthy | Predicted Damaged |
+|---|---:|---:|
+| Actual Healthy | 5 | 1 |
+| Actual Damaged | 2 | 24 |
 
-### Module 4: Remaining Useful Life Prediction
+These results represent internal cross-validation performance, not independent external validation.
 
-Develop predictive models to estimate the remaining operating life of equipment using NASA C-MAPSS data.
+### 5.3 Paderborn – Fault Diagnosis
 
-Proposed algorithms:
-- Random Forest Regression.
-- XGBoost Regression.
-- Long Short-Term Memory (LSTM) networks.
+The bearing-level three-fold cross-validation comparison produced the following results:
 
-### Module 5: Explainable Artificial Intelligence
+| Model | Accuracy | Balanced Accuracy | Macro F1 |
+|---|---:|---:|---:|
+| Random Forest | 62.50% | 59.28% | 61.90% |
+| XGBoost | 53.13% | — | — |
+| 1D CNN | 53.13% | 50.76% | 50.91% |
 
-Investigate model interpretability and explainability using:
+The Random Forest achieved the strongest accuracy among these evaluated models. However, the results also show that fault classification remains challenging, particularly for underrepresented fault classes.
 
-- SHAP global feature importance.
-- SHAP local prediction explanations.
-- Feature contribution analysis.
-- Comparison of explanations across models.
+The combined-fault class contains very few independent bearings, limiting the strength of conclusions for that class.
 
-### Module 6: Web Application
+## 6. Explainable AI
 
-Develop an interactive web application that presents model outputs and predictive maintenance analysis.
+SHAP was used to investigate the influence of engineered sensor features on the Random Forest RUL model.
 
-Proposed features:
-- Equipment health overview.
-- Sensor data visualisation.
-- Anomaly detection results.
-- Fault diagnosis predictions.
-- Remaining Useful Life predictions.
-- Explainable AI visualisations.
-- Model evaluation summaries.
-
-## 6. Research Questions
-
-The project will investigate the following research questions:
-
-**RQ1:** How effectively can vibration signals be used to distinguish healthy and faulty bearing conditions?
-
-**RQ2:** Does feature engineering improve fault diagnosis performance compared with using basic statistical features?
-
-**RQ3:** How effectively can unsupervised machine learning algorithms identify abnormal equipment behaviour?
-
-**RQ4:** How do traditional machine learning models compare with deep learning approaches for vibration-based fault diagnosis?
-
-**RQ5:** How accurately can machine learning and deep learning models estimate Remaining Useful Life using NASA C-MAPSS data?
-
-**RQ6:** How can Explainable AI techniques improve the interpretability of predictive maintenance model outputs?
-
-**RQ7:** How robust are the developed models under changes in noise levels and operating conditions?
-
-## 7. Proposed Technology Stack
-
-| Category | Technologies |
-|---|---|
-| Programming Language | Python |
-| Data Manipulation | Pandas, NumPy |
-| Signal Processing | SciPy |
-| Data Visualisation | Matplotlib, Seaborn |
-| Machine Learning | Scikit-learn |
-| Gradient Boosting | XGBoost |
-| Deep Learning | PyTorch |
-| Explainable AI | SHAP |
-| Experiment Tracking | MLflow |
-| Backend | FastAPI |
-| Frontend | Streamlit |
-| Testing | Pytest |
-| Deployment | Docker |
-| Development Environment | VS Code, JupyterLab |
-| Version Control | Git and GitHub |
-
-## 8. Proposed System Architecture
-
-The system will follow a modular architecture.
-
-```text
-Research Datasets
-       |
-       v
-Data Acquisition and Validation
-       |
-       v
-Data Preprocessing
-       |
-       v
-Feature Engineering
-       |
-       +-------------------------------+
-       |                               |
-       v                               v
-Paderborn Pipeline               NASA C-MAPSS Pipeline
-       |                               |
-       v                               v
-Anomaly Detection                Degradation Modelling
-       |                               |
-       v                               v
-Fault Diagnosis                  RUL Prediction
-       |                               |
-       +---------------+---------------+
-                       |
-                       v
-             Model Evaluation
-                       |
-                       v
-                Explainable AI
-                       |
-                       v
-                FastAPI Backend
-                       |
-                       v
-              Streamlit Dashboard
-                       |
-                       v
-             Predictive Maintenance
-                Demonstration
-```
-
-## 9. Model Evaluation Strategy
-
-Model performance will be evaluated using metrics appropriate to each machine learning task.
-
-| Task | Evaluation Metrics |
-|---|---|
-| Fault Classification | Accuracy, Precision, Recall, Macro F1-score, Confusion Matrix |
-| Anomaly Detection | Precision, Recall, F1-score, ROC-AUC and PR-AUC where applicable |
-| RUL Prediction | MAE, RMSE and NASA scoring function |
-| Model Interpretability | SHAP feature contributions and explanation consistency |
-| Robustness | Performance under controlled noise and operating-condition changes |
-
-Appropriate validation strategies will be used to prevent data leakage.
-
-For time-dependent and equipment-dependent data, data splitting will respect the underlying unit and temporal structure.
-
-Final performance values will be reported only after actual experiments have been completed.
-
-## 10. Application Architecture
-
-The proposed application will use a separate frontend and backend.
-
-**Frontend – Streamlit**
-
-Responsible for:
-- Interactive dashboard.
-- Data visualisation.
-- Prediction results.
-- Equipment condition summaries.
-- Explainability visualisations.
-
-**Backend – FastAPI**
-
-Responsible for:
-- Receiving prediction requests.
-- Loading trained machine learning models.
-- Processing input data.
-- Returning prediction results.
-- Providing model inference endpoints.
-
-**Model Layer**
-
-Responsible for:
-- Anomaly detection.
-- Fault diagnosis.
-- Remaining Useful Life prediction.
-- Explainable AI analysis.
-
-## 11. Project Development Roadmap
-
-| Phase | Development Activities |
-|---|---|
-| Phase 1 | Research, environment setup and project architecture |
-| Phase 2 | Dataset acquisition, validation and exploratory analysis |
-| Phase 3 | Signal processing and feature engineering |
-| Phase 4 | Anomaly detection and fault diagnosis |
-| Phase 5 | Deep learning model development |
-| Phase 6 | Remaining Useful Life prediction |
-| Phase 7 | Explainable AI and robustness evaluation |
-| Phase 8 | FastAPI and Streamlit development |
-| Phase 9 | Integration, testing and deployment |
-| Phase 10 | Final documentation and academic presentation |
-
-The project will be developed incrementally, with each stage evaluated before proceeding to the next.
-
-## 12. Expected Deliverables
-
-The intended final deliverables are:
-
-1. Documented and validated research datasets.
-2. Reproducible data preprocessing pipelines.
-3. Feature engineering and signal processing implementations.
-4. Machine learning anomaly detection models.
-5. Equipment fault diagnosis models.
-6. Remaining Useful Life prediction models.
-7. Explainable AI analysis.
-8. Comparative model evaluation.
-9. FastAPI prediction backend.
-10. Streamlit predictive maintenance dashboard.
-11. Automated testing and deployment configuration.
-12. Technical documentation and research report.
-13. GitHub repository containing the project source code and supporting documentation.
-14. Final project presentation and demonstration.
-
-## 13. Research Integrity and Limitations
-
-The project will follow reproducible research and responsible machine learning practices.
-
-- Public datasets will be appropriately attributed.
-- Dataset licence conditions will be respected.
-- Data preprocessing decisions will be documented.
-- Training and testing data will be separated appropriately.
-- Data leakage will be actively avoided.
-- Model comparisons will use consistent evaluation procedures.
-- Experimental results will not be fabricated.
-- Limitations of simulated and laboratory datasets will be acknowledged.
-- Predictive outputs will be presented as model estimates rather than guaranteed equipment failure predictions.
-
-NASA C-MAPSS is a simulated turbofan engine degradation dataset. Its results will not be presented as direct validation on real commercial aircraft operations.
-
-## 14. Repository Structure
+The leading features in the global analysis included:
+
+- Sensor 4 rolling mean over 10 cycles.
+- Sensor 21 rolling mean over 10 cycles.
+- Sensor 4 rolling mean over 5 cycles.
+- Sensor 9 rolling mean over 10 cycles.
+- Sensor 11 rolling mean over 5 cycles.
+
+The project includes global feature importance and local prediction explanations.
+
+SHAP values explain model behaviour and feature contributions. They should not be interpreted as proof of physical causation.
+
+## 7. Backend API
+
+The FastAPI application exposes prediction, explainability and industrial data endpoints.
+
+Base URL during local development:
+
+`http://127.0.0.1:8000`
+
+API documentation:
+
+`http://127.0.0.1:8000/docs`
+
+### Main Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/health` | Application health checks |
+| GET | `/models` | Available model information |
+| POST | `/predict/rul` | RUL prediction |
+| POST | `/explain/rul` | RUL model explanation |
+| POST | `/predict/anomaly` | Bearing anomaly prediction |
+| POST | `/predict/fault` | Bearing fault classification |
+| POST | `/industrial/machines/readings` | Ingest machine readings |
+| GET | `/industrial/machines` | List monitored machines |
+| GET | `/industrial/machines/{machine_id}/readings` | Retrieve historical readings |
+| GET | `/industrial/machines/{machine_id}/latest` | Retrieve latest reading |
+
+## 8. Industrial IoT Connectivity
+
+The platform includes a simulated industrial connectivity workflow.
+
+### MQTT
+
+Mosquitto is used as the MQTT broker for sensor message publishing and ingestion.
+
+Example topic:
+
+`industrial/{machine_id}/readings`
+
+The MQTT publishing and subscriber-to-database workflow was tested, including retrieval of ingested readings through the API.
+
+### OPC UA
+
+The project includes an OPC UA client and a simulated OPC UA server.
+
+The client reads simulated machine parameters, including:
+
+- Vibration RMS.
+- Temperature.
+- Pressure.
+- Motor current.
+- Rotational speed.
+- Operating status.
+
+The OPC UA integration was tested against the local simulated server. It has not been validated against a physical PLC or production machine.
+
+### Database
+
+TimescaleDB provides persistent storage for industrial machine readings.
+
+The database is used to retrieve machine histories and latest readings through the API.
+
+**Important:** Simulated sensor values and example operating thresholds are demonstration data, not validated industrial safety limits.
+
+## 9. Repository Structure
 
 ```text
 Industrial-AI-Asset-Health-Intelligence/
 │
+├── api/                       # FastAPI backend
+├── dashboard/                 # Streamlit dashboard
+├── frontend/                  # Next.js frontend
+│   └── src/app/
+│
 ├── data/
-│   ├── raw/
-│   │   ├── paderborn/
-│   │   └── nasa_cmapps/
-│   ├── processed/
-│   └── external/
+│   └── processed/             # Processed research data
 │
-├── notebooks/
-│   ├── 01_data_understanding/
-│   ├── 02_signal_processing/
-│   ├── 03_anomaly_detection/
-│   ├── 04_fault_diagnosis/
-│   ├── 05_rul_prediction/
-│   └── 06_explainable_ai/
-│
-├── src/
-│   ├── data/
-│   ├── preprocessing/
-│   ├── features/
-│   ├── anomaly_detection/
-│   ├── fault_diagnosis/
-│   ├── rul_prediction/
-│   ├── evaluation/
-│   ├── explainability/
-│   └── utils/
-│
-├── models/
-├── experiments/
-├── api/
-├── dashboard/
-├── tests/
 ├── deployment/
+│   └── mosquitto/             # MQTT broker configuration
+│
+├── docs/
+│   ├── datasets/
+│   └── research/
+│
+├── experiments/               # Evaluation outputs and analysis
+│
+├── models/                    # Trained model artifacts
 │
 ├── reports/
 │   ├── figures/
+│   ├── research/
 │   └── tables/
 │
-├── docs/
-│   ├── research/
-│   ├── datasets/
-│   └── architecture/
+├── scripts/                   # Utility scripts
+├── src/
+│   ├── anomaly_detection/
+│   ├── application/
+│   ├── data/
+│   ├── explainability/
+│   ├── fault_diagnosis/
+│   ├── features/
+│   ├── industrial_connectivity/
+│   ├── preprocessing/
+│   └── rul_prediction/
 │
+├── tests/                     # Automated tests
+├── test-results/
+├── docker-compose.yml
+├── requirements.txt
 └── README.md
 ```
 
-## 15. Project Scope
+Raw research datasets and the large Random Forest model artifact are excluded from the Git repository. The processed datasets and selected deployment artifacts are included.
 
-This project focuses on the research, development and evaluation of predictive maintenance models using two established equipment datasets.
+## 10. Installation and Local Setup
 
-The Paderborn pipeline will investigate bearing condition monitoring and fault diagnosis, while the NASA C-MAPSS pipeline will investigate turbofan engine degradation and Remaining Useful Life prediction.
+### Prerequisites
 
-The final application will demonstrate the developed capabilities through an integrated web interface.
+- Python 3.13.
+- Node.js and npm.
+- Docker Desktop with Docker Compose.
+- Git.
 
-The scope of implementation and final model complexity will be guided by experimental findings, available computational resources and academic project requirements.
+### Step 1 – Clone the repository
+
+```powershell
+git clone https://github.com/saleekali/industrial-ai-asset-health-intelligence.git
+
+cd industrial-ai-asset-health-intelligence
+```
+
+### Step 2 – Set up Python
+
+```powershell
+python -m venv .venv
+
+.\.venv\Scripts\Activate.ps1
+
+pip install -r requirements.txt
+```
+
+### Step 3 – Configure environment variables
+
+Create a local `.env` file in the project root.
+
+Configure the database, MQTT and OPC UA settings according to your local environment.
+
+Do not commit the `.env` file or expose passwords and credentials.
+
+### Step 4 – Start infrastructure services
+
+```powershell
+docker compose up -d
+```
+
+This starts the configured database and MQTT services.
+
+### Step 5 – Start the backend
+
+In the project root with the virtual environment activated:
+
+```powershell
+python -m uvicorn api.main:app --reload
+```
+
+The API should be available at:
+
+`http://127.0.0.1:8000`
+
+### Step 6 – Start the Next.js frontend
+
+Open another terminal:
+
+```powershell
+cd frontend
+
+npm install
+
+npm run dev
+```
+
+Open:
+
+`http://localhost:3000`
+
+### Optional – Start the Streamlit dashboard
+
+From the project root, in a separate terminal:
+
+```powershell
+streamlit run dashboard/app.py
+```
+
+The Streamlit dashboard is an additional interface; the Next.js application is the main web frontend.
+
+## 11. Testing
+
+The project uses Pytest for automated testing.
+
+Run the test suite from the project root:
+
+```powershell
+python -m pytest -v
+```
+
+**Recorded test result:** 61 tests passed.
+
+The frontend production build was also completed successfully using:
+
+```powershell
+npm run build
+```
+
+The recorded build completed compilation, TypeScript checks and static page generation successfully.
+
+## 12. Research Limitations
+
+The project has several important limitations:
+
+1. NASA C-MAPSS FD001 is a simulated turbofan engine degradation benchmark and does not establish performance on real commercial aircraft.
+2. The Paderborn dataset contains a limited number of independent bearings.
+3. Fault diagnosis performance is affected by limited representation of some fault classes.
+4. Cross-validation results are internal evaluation results and do not establish external industrial generalisation.
+5. The OPC UA integration uses a simulated server rather than a physical industrial controller.
+6. MQTT and sensor simulator readings demonstrate data ingestion and storage, not real factory deployment.
+7. SHAP explanations describe model contributions rather than physical causality.
+8. Uncertainty estimates and calibration experiments have limitations and should not be interpreted as guaranteed prediction intervals.
+
+The platform is a research and demonstration system, not a certified industrial safety or maintenance decision system.
+
+## 13. Future Improvements
+
+Potential future development includes:
+
+- Validation with real industrial sensor data.
+- Evaluation across additional NASA C-MAPSS operating conditions.
+- More independent bearing samples for fault diagnosis.
+- External validation across unseen equipment.
+- More comprehensive uncertainty calibration.
+- Authentication and secure MQTT communication.
+- Production deployment and monitoring.
+- Model drift detection and automated retraining.
+- Integration with physical PLCs and industrial equipment.
+
+## 14. Project Status
+
+**Core development completed.**
+
+The project includes implemented and tested research pipelines, trained models, an API backend, web interfaces, industrial connectivity demonstrations, database integration and automated tests.
+
+Documentation, final deployment and presentation preparation remain part of the finalisation process.
 
 ---
 
-**Industrial AI – Intelligent Asset Health Monitoring and Predictive Maintenance**
+## Author
 
-*An Explainable Machine Learning and Deep Learning Approach to Industrial Equipment Failure Prediction.*
+**Saleek Ali Vallikkad**
+
+M.Sc. Data Science  
+University of Europe for Applied Sciences, Germany
+
+GitHub: https://github.com/saleekali
+
+---
+
+*Industrial AI – Asset Health Intelligence: An Explainable Machine Learning and Deep Learning Approach to Predictive Maintenance.*
