@@ -1,25 +1,27 @@
-
-# ==========================================
-# Industrial AI - Asset Health Intelligence
-# ==========================================
-
-# Core data processing
+﻿# Core data processing
 numpy
 pandas
 scipy
 pyarrow
+openpyxl
 
 # Machine learning
 scikit-learn
 xgboost
 joblib
+torch
 
-# Deep learning - CPU deployment
---extra-index-url https://download.pytorch.org/whl/cpu
-torch==2.6.0+cpu
+# Data visualisation
+matplotlib
+seaborn
+plotly
 
 # Explainable AI
 shap
+
+# Jupyter environment
+jupyterlab
+ipykernel
 
 # Backend API
 fastapi
@@ -27,12 +29,20 @@ uvicorn[standard]
 pydantic
 python-multipart
 
+# Interactive dashboard
+streamlit
+
+# Experiment tracking and configuration
+mlflow
+pyyaml
+tqdm
+
 # Industrial connectivity
 psycopg[binary]>=3.2,<4
 paho-mqtt>=2.1,<3
 asyncua>=1.1,<2
 python-dotenv>=1.0,<2
 
-# Utilities
-pyyaml
-tqdm
+# Testing and code quality
+pytest
+ruff
