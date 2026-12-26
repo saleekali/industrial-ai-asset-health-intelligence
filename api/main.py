@@ -1,3 +1,4 @@
+
 import os
 import socket
 import tempfile
@@ -60,32 +61,19 @@ MAX_UPLOAD_SIZE = 100 * 1024 * 1024  # 100 MB
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Initialize AI models, database and MQTT connectivity."""
+    """
+    Initialize database and connectivity services.
+
+    AI models are loaded only when their prediction endpoints
+    are requested. This reduces application startup memory.
+    """
 
     try:
-        # Initialize NASA inference
-        app.state.nasa_inference = get_nasa_inference()
-        print("NASA FD001 inference engine initialized.")
-
-        # Initialize NASA SHAP
-        app.state.nasa_shap_explainer = get_nasa_shap_explainer()
-        print("NASA RUL SHAP explainer initialized.")
-
-        # Initialize Paderborn anomaly detection
-        app.state.paderborn_inference = get_paderborn_inference()
-        print("Paderborn anomaly inference engine initialized.")
-
-        # Initialize Paderborn fault diagnosis
-        app.state.paderborn_fault_inference = (
-            get_paderborn_fault_inference()
-        )
-        print("Paderborn fault diagnosis inference engine initialized.")
-
         # Initialize persistent TimescaleDB storage
         machine_store.initialize()
         print("TimescaleDB initialized successfully.")
 
-        # Start MQTT subscriber
+        # Start MQTT subscriber if enabled
         mqtt_enabled = (
             os.getenv("MQTT_ENABLED", "true").lower() == "true"
         )
@@ -95,6 +83,8 @@ async def lifespan(app: FastAPI):
             print("MQTT subscriber startup requested.")
         else:
             print("MQTT subscriber is disabled.")
+
+        print("AI models will be loaded on demand.")
 
     except Exception as exc:
         print(f"Application initialization failed: {exc}")
@@ -133,17 +123,9 @@ app = FastAPI(
 )
 def health_check():
     """
-    Check API dependencies and report the overall system status.
+    Check database and connectivity services.
 
-    Database:
-        Executes a real database query.
-
-    MQTT:
-        Checks whether the configured broker accepts TCP connections.
-        This does not independently confirm subscriber connection state.
-
-    AI models:
-        Checks whether all inference components were initialized.
+    AI models are intentionally not loaded during startup.
     """
 
     checks = {}
@@ -210,37 +192,16 @@ def health_check():
             }
 
     # --------------------------------------------------------
-    # 3. AI MODEL INITIALIZATION
+    # 3. AI MODEL STATUS
     # --------------------------------------------------------
 
-    required_models = [
-        "nasa_inference",
-        "nasa_shap_explainer",
-        "paderborn_inference",
-        "paderborn_fault_inference",
-    ]
-
-    missing_models = [
-        model_name
-        for model_name in required_models
-        if getattr(app.state, model_name, None) is None
-    ]
-
-    if missing_models:
-
-        checks["ai_models"] = {
-            "status": "unavailable",
-            "missing": missing_models,
-        }
-
-    else:
-
-        checks["ai_models"] = {
-            "status": "loaded",
-            "message": (
-                "All inference components are initialized."
-            ),
-        }
+    checks["ai_models"] = {
+        "status": "not_loaded",
+        "message": (
+            "AI models are loaded on demand when prediction "
+            "endpoints are called."
+        ),
+    }
 
     # --------------------------------------------------------
     # 4. OVERALL SYSTEM STATUS
@@ -250,10 +211,6 @@ def health_check():
         checks["database"]["status"] == "connected"
     )
 
-    models_ok = (
-        checks["ai_models"]["status"] == "loaded"
-    )
-
     mqtt_ok = checks["mqtt_broker"]["status"] in [
         "reachable",
         "disabled",
@@ -261,7 +218,7 @@ def health_check():
 
     overall_status = (
         "healthy"
-        if database_ok and models_ok and mqtt_ok
+        if database_ok and mqtt_ok
         else "degraded"
     )
 
@@ -331,17 +288,17 @@ def list_models():
 )
 def predict_rul(request: RULPredictionRequest):
 
-    inference = getattr(
-        app.state,
-        "nasa_inference",
-        None,
-    )
+    # Load NASA model only when this endpoint is requested.
+    try:
+        inference = get_nasa_inference()
 
-    if inference is None:
+    except Exception as exc:
+        print(f"NASA inference initialization failed: {exc}")
+
         raise HTTPException(
             status_code=503,
-            detail="NASA inference engine is unavailable.",
-        )
+            detail="NASA inference engine is currently unavailable.",
+        ) from exc
 
     records = []
 
@@ -390,17 +347,17 @@ def predict_rul(request: RULPredictionRequest):
 )
 def explain_rul(request: RULPredictionRequest):
 
-    explainer = getattr(
-        app.state,
-        "nasa_shap_explainer",
-        None,
-    )
+    # Load SHAP explainer only when requested.
+    try:
+        explainer = get_nasa_shap_explainer()
 
-    if explainer is None:
+    except Exception as exc:
+        print(f"NASA SHAP initialization failed: {exc}")
+
         raise HTTPException(
             status_code=503,
-            detail="NASA SHAP explainer is unavailable.",
-        )
+            detail="NASA SHAP explainer is currently unavailable.",
+        ) from exc
 
     records = []
 
@@ -492,17 +449,19 @@ async def predict_anomaly(
     file: UploadFile = File(...),
 ):
 
-    inference = getattr(
-        app.state,
-        "paderborn_inference",
-        None,
-    )
+    # Load anomaly model only when requested.
+    try:
+        inference = get_paderborn_inference()
 
-    if inference is None:
+    except Exception as exc:
+        print(f"Paderborn anomaly initialization failed: {exc}")
+
         raise HTTPException(
             status_code=503,
-            detail="Paderborn anomaly inference engine is unavailable.",
-        )
+            detail=(
+                "Paderborn anomaly inference is currently unavailable."
+            ),
+        ) from exc
 
     filename = Path(file.filename or "").name
 
@@ -593,17 +552,19 @@ async def predict_fault(
     file: UploadFile = File(...),
 ):
 
-    inference = getattr(
-        app.state,
-        "paderborn_fault_inference",
-        None,
-    )
+    # Load fault diagnosis model only when requested.
+    try:
+        inference = get_paderborn_fault_inference()
 
-    if inference is None:
+    except Exception as exc:
+        print(f"Paderborn fault initialization failed: {exc}")
+
         raise HTTPException(
             status_code=503,
-            detail="Paderborn fault diagnosis inference engine is unavailable.",
-        )
+            detail=(
+                "Paderborn fault inference is currently unavailable."
+            ),
+        ) from exc
 
     filename = Path(file.filename or "").name
 
@@ -765,7 +726,7 @@ def get_machine_readings(
 
         raise HTTPException(
             status_code=500,
-            detail="Failed to retrieve machine readings.",
+            detail="Failed to retrieve industrial machine readings.",
         ) from exc
 
 
