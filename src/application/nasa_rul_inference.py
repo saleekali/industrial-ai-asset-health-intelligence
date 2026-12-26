@@ -7,8 +7,6 @@ from typing import Any
 import joblib
 import numpy as np
 import pandas as pd
-import torch
-import torch.nn as nn
 
 from src.features.rul_features import add_rul_features
 
@@ -25,7 +23,7 @@ XGB_PATH = MODEL_DIR / "xgboost_fd001.joblib"
 LSTM_PATH = MODEL_DIR / "lstm_fd001.pth"
 LSTM_SCALER_PATH = MODEL_DIR / "lstm_fd001_scaler.joblib"
 
-DEVICE = torch.device("cpu")
+DEVICE = "cpu"
 LSTM_SEQUENCE_LENGTH = 30
 
 SETTING_COLUMNS = [
@@ -42,49 +40,6 @@ RAW_FEATURE_COLUMNS = SETTING_COLUMNS + SENSOR_COLUMNS
 
 
 # ============================================================
-# LSTM ARCHITECTURE
-# Must match the original training architecture.
-# ============================================================
-
-class RUL_LSTM(nn.Module):
-
-    def __init__(
-        self,
-        input_size: int,
-        hidden_size: int = 64,
-        num_layers: int = 2,
-        dropout: float = 0.2,
-    ) -> None:
-
-        super().__init__()
-
-        self.lstm = nn.LSTM(
-            input_size=input_size,
-            hidden_size=hidden_size,
-            num_layers=num_layers,
-            batch_first=True,
-            dropout=dropout if num_layers > 1 else 0.0,
-        )
-
-        self.regressor = nn.Sequential(
-            nn.Linear(hidden_size, 32),
-            nn.ReLU(),
-            nn.Dropout(dropout),
-            nn.Linear(32, 1),
-        )
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-
-        output, _ = self.lstm(x)
-
-        final_output = output[:, -1, :]
-
-        prediction = self.regressor(final_output)
-
-        return prediction.squeeze(1)
-
-
-# ============================================================
 # NASA RUL INFERENCE
 # ============================================================
 
@@ -92,8 +47,7 @@ class NASA_RULInference:
 
     def __init__(self) -> None:
 
-        self.device = DEVICE
-
+        # Models are loaded only when requested.
         self.random_forest = None
         self.xgboost = None
         self.lstm = None
@@ -103,45 +57,109 @@ class NASA_RULInference:
         self.rf_feature_columns = None
         self.xgb_feature_columns = None
 
-        self._load_models()
+        self.device = DEVICE
 
-    # --------------------------------------------------------
-    # LOAD TRAINED MODELS
-    # --------------------------------------------------------
+        print(
+            "NASA RUL inference initialized. "
+            "Models will load on demand."
+        )
 
-    def _load_models(self) -> None:
+    # ========================================================
+    # MODEL FILE VALIDATION
+    # ========================================================
 
-        required_files = [
-            RF_PATH,
-            XGB_PATH,
-            LSTM_PATH,
-            LSTM_SCALER_PATH,
-        ]
+    @staticmethod
+    def _require_files(*paths: Path) -> None:
 
-        missing_files = [
+        missing = [
             str(path)
-            for path in required_files
+            for path in paths
             if not path.exists()
         ]
 
-        if missing_files:
+        if missing:
             raise FileNotFoundError(
                 "Missing NASA model artifacts:\n"
-                + "\n".join(missing_files)
+                + "\n".join(missing)
             )
 
-        print("Loading NASA FD001 models...")
+    # ========================================================
+    # LOAD RANDOM FOREST ONLY
+    # ========================================================
 
-        self.random_forest = joblib.load(RF_PATH)
-        self.xgboost = joblib.load(XGB_PATH)
+    def load_random_forest(self) -> None:
 
-        self.rf_feature_columns = list(
-            self.random_forest.feature_names_in_
+        if self.random_forest is not None:
+            return
+
+        self._require_files(RF_PATH)
+
+        print("Loading NASA Random Forest...")
+
+        model = joblib.load(RF_PATH)
+
+        feature_columns = list(
+            model.feature_names_in_
         )
 
-        self.xgb_feature_columns = list(
-            self.xgboost.feature_names_in_
+        if len(feature_columns) != 150:
+            raise ValueError(
+                "Unexpected Random Forest feature count."
+            )
+
+        self.random_forest = model
+        self.rf_feature_columns = feature_columns
+
+        print("Random Forest loaded: 150 features")
+
+    # ========================================================
+    # LOAD XGBOOST ONLY
+    # ========================================================
+
+    def load_xgboost(self) -> None:
+
+        if self.xgboost is not None:
+            return
+
+        self._require_files(XGB_PATH)
+
+        print("Loading NASA XGBoost...")
+
+        model = joblib.load(XGB_PATH)
+
+        feature_columns = list(
+            model.feature_names_in_
         )
+
+        if len(feature_columns) != 150:
+            raise ValueError(
+                "Unexpected XGBoost feature count."
+            )
+
+        self.xgboost = model
+        self.xgb_feature_columns = feature_columns
+
+        print("XGBoost loaded: 150 features")
+
+    # ========================================================
+    # LOAD LSTM ONLY
+    # ========================================================
+
+    def load_lstm(self) -> None:
+
+        if self.lstm is not None:
+            return
+
+        self._require_files(
+            LSTM_PATH,
+            LSTM_SCALER_PATH,
+        )
+
+        # PyTorch is imported only when LSTM is requested.
+        import torch
+        import torch.nn as nn
+
+        print("Loading NASA LSTM...")
 
         checkpoint = torch.load(
             LSTM_PATH,
@@ -149,56 +167,91 @@ class NASA_RULInference:
             weights_only=False,
         )
 
-        self.lstm_scaler = joblib.load(
+        scaler = joblib.load(
             LSTM_SCALER_PATH
         )
 
-        self.lstm_feature_columns = list(
+        feature_columns = list(
             checkpoint["feature_columns"]
         )
 
-        self.lstm = RUL_LSTM(
+        if len(feature_columns) != 20:
+            raise ValueError(
+                "Unexpected LSTM feature count."
+            )
+
+        if scaler.n_features_in_ != 20:
+            raise ValueError(
+                "LSTM scaler feature count mismatch."
+            )
+
+        class RUL_LSTM(nn.Module):
+
+            def __init__(
+                self,
+                input_size: int,
+                hidden_size: int = 64,
+                num_layers: int = 2,
+                dropout: float = 0.2,
+            ) -> None:
+
+                super().__init__()
+
+                self.lstm = nn.LSTM(
+                    input_size=input_size,
+                    hidden_size=hidden_size,
+                    num_layers=num_layers,
+                    batch_first=True,
+                    dropout=(
+                        dropout if num_layers > 1 else 0.0
+                    ),
+                )
+
+                self.regressor = nn.Sequential(
+                    nn.Linear(hidden_size, 32),
+                    nn.ReLU(),
+                    nn.Dropout(dropout),
+                    nn.Linear(32, 1),
+                )
+
+            def forward(self, x):
+
+                output, _ = self.lstm(x)
+
+                final_output = output[:, -1, :]
+
+                prediction = self.regressor(
+                    final_output
+                )
+
+                return prediction.squeeze(1)
+
+        model = RUL_LSTM(
             input_size=checkpoint["input_size"],
             hidden_size=checkpoint["hidden_size"],
             num_layers=checkpoint["num_layers"],
             dropout=checkpoint["dropout"],
         )
 
-        self.lstm.load_state_dict(
+        model.load_state_dict(
             checkpoint["model_state_dict"]
         )
 
-        self.lstm.to(self.device)
-        self.lstm.eval()
+        model.to(self.device)
+        model.eval()
 
-        if len(self.rf_feature_columns) != 150:
-            raise ValueError(
-                "Unexpected Random Forest feature count."
-            )
+        self.lstm = model
+        self.lstm_scaler = scaler
+        self.lstm_feature_columns = feature_columns
 
-        if len(self.xgb_feature_columns) != 150:
-            raise ValueError(
-                "Unexpected XGBoost feature count."
-            )
+        print(
+            "LSTM loaded: 20 features, "
+            "sequence length 30"
+        )
 
-        if len(self.lstm_feature_columns) != 20:
-            raise ValueError(
-                "Unexpected LSTM feature count."
-            )
-
-        if self.lstm_scaler.n_features_in_ != 20:
-            raise ValueError(
-                "LSTM scaler feature count mismatch."
-            )
-
-        print("Random Forest loaded: 150 features")
-        print("XGBoost loaded: 150 features")
-        print("LSTM loaded: 20 features, sequence length 30")
-        print("All NASA models loaded successfully.")
-
-    # --------------------------------------------------------
+    # ========================================================
     # VALIDATE INPUT DATA
-    # --------------------------------------------------------
+    # ========================================================
 
     @staticmethod
     def _validate_engine_data(
@@ -232,7 +285,9 @@ class NASA_RULInference:
                 f"Missing required columns: {missing}"
             )
 
-        data = engine_data[required_columns].copy()
+        data = engine_data[
+            required_columns
+        ].copy()
 
         if data.isna().any().any():
             raise ValueError(
@@ -246,6 +301,7 @@ class NASA_RULInference:
         ]
 
         for column in numeric_columns:
+
             data[column] = pd.to_numeric(
                 data[column],
                 errors="raise",
@@ -254,6 +310,7 @@ class NASA_RULInference:
         if not np.isfinite(
             data[numeric_columns].to_numpy(dtype=float)
         ).all():
+
             raise ValueError(
                 "Input contains non-finite numeric values."
             )
@@ -268,21 +325,14 @@ class NASA_RULInference:
                 "Cycle numbers must be positive."
             )
 
-        if not np.all(
-            data["unit_number"].to_numpy()
-            == np.floor(data["unit_number"].to_numpy())
-        ):
-            raise ValueError(
-                "Engine identifiers must be integers."
-            )
+        for column in ["unit_number", "cycle"]:
 
-        if not np.all(
-            data["cycle"].to_numpy()
-            == np.floor(data["cycle"].to_numpy())
-        ):
-            raise ValueError(
-                "Cycle numbers must be integers."
-            )
+            values = data[column].to_numpy()
+
+            if not np.all(values == np.floor(values)):
+                raise ValueError(
+                    f"{column} values must be integers."
+                )
 
         if data["unit_number"].nunique() != 1:
             raise ValueError(
@@ -294,15 +344,14 @@ class NASA_RULInference:
                 "Duplicate engine cycles detected."
             )
 
-        data = data.sort_values(
-            "cycle"
-        ).reset_index(drop=True)
+        return (
+            data.sort_values("cycle")
+            .reset_index(drop=True)
+        )
 
-        return data
-
-    # --------------------------------------------------------
-    # FEATURE ENGINEERING FOR RANDOM FOREST / XGBOOST
-    # --------------------------------------------------------
+    # ========================================================
+    # TREE FEATURE ENGINEERING
+    # ========================================================
 
     def _build_tree_features(
         self,
@@ -329,20 +378,20 @@ class NASA_RULInference:
                 f"trained model schema. Missing: {missing[:10]}"
             )
 
-        latest_features = engineered[
+        return engineered[
             feature_columns
         ].iloc[[-1]].copy()
 
-        return latest_features
-
-    # --------------------------------------------------------
+    # ========================================================
     # RANDOM FOREST PREDICTION
-    # --------------------------------------------------------
+    # ========================================================
 
     def _predict_random_forest(
         self,
         engine_data: pd.DataFrame,
     ) -> float:
+
+        self.load_random_forest()
 
         features = self._build_tree_features(
             engine_data,
@@ -355,14 +404,16 @@ class NASA_RULInference:
 
         return float(prediction[0])
 
-    # --------------------------------------------------------
+    # ========================================================
     # XGBOOST PREDICTION
-    # --------------------------------------------------------
+    # ========================================================
 
     def _predict_xgboost(
         self,
         engine_data: pd.DataFrame,
     ) -> float:
+
+        self.load_xgboost()
 
         features = self._build_tree_features(
             engine_data,
@@ -375,9 +426,9 @@ class NASA_RULInference:
 
         return float(prediction[0])
 
-    # --------------------------------------------------------
+    # ========================================================
     # LSTM PREDICTION
-    # --------------------------------------------------------
+    # ========================================================
 
     def _predict_lstm(
         self,
@@ -393,12 +444,18 @@ class NASA_RULInference:
             LSTM_SEQUENCE_LENGTH
         ).copy()
 
-        cycles = latest_sequence["cycle"].to_numpy()
+        cycles = latest_sequence[
+            "cycle"
+        ].to_numpy()
 
         if not np.all(np.diff(cycles) == 1):
             raise ValueError(
                 "The latest 30 cycles must be consecutive."
             )
+
+        self.load_lstm()
+
+        import torch
 
         features = latest_sequence[
             self.lstm_feature_columns
@@ -417,15 +474,13 @@ class NASA_RULInference:
 
         with torch.no_grad():
 
-            prediction = self.lstm(
-                tensor
-            )
+            prediction = self.lstm(tensor)
 
         return float(prediction.item())
 
-    # --------------------------------------------------------
+    # ========================================================
     # PUBLIC PREDICTION INTERFACE
-    # --------------------------------------------------------
+    # ========================================================
 
     def predict(
         self,
@@ -459,15 +514,19 @@ class NASA_RULInference:
             )
 
         return {
-            "engine_id": int(data["unit_number"].iloc[0]),
-            "last_cycle": int(data["cycle"].iloc[-1]),
+            "engine_id": int(
+                data["unit_number"].iloc[0]
+            ),
+            "last_cycle": int(
+                data["cycle"].iloc[-1]
+            ),
             "model": model_name,
             "predicted_rul_cycles": predicted_rul,
         }
 
-    # --------------------------------------------------------
+    # ========================================================
     # RUN ALL THREE MODELS
-    # --------------------------------------------------------
+    # ========================================================
 
     def predict_all(
         self,

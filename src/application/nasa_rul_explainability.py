@@ -13,19 +13,31 @@ from src.application.nasa_rul_inference import NASA_RULInference
 class NASA_RULSHAPExplainer:
     """Explain live NASA FD001 Random Forest RUL predictions."""
 
-    def __init__(self, inference: NASA_RULInference) -> None:
+    def __init__(
+        self,
+        inference: NASA_RULInference,
+    ) -> None:
+
         self.inference = inference
 
-        pipeline = inference.random_forest
+        # Load only Random Forest when SHAP is requested.
+        self.inference.load_random_forest()
+
+        pipeline = self.inference.random_forest
 
         if not hasattr(pipeline, "named_steps"):
             raise TypeError(
                 "Random Forest artifact must be a sklearn Pipeline."
             )
 
-        required_steps = {"imputer", "random_forest"}
+        required_steps = {
+            "imputer",
+            "random_forest",
+        }
 
-        if not required_steps.issubset(pipeline.named_steps):
+        if not required_steps.issubset(
+            pipeline.named_steps
+        ):
             raise ValueError(
                 "Random Forest pipeline must contain "
                 "'imputer' and 'random_forest' steps."
@@ -48,10 +60,11 @@ class NASA_RULSHAPExplainer:
         engine_data: pd.DataFrame,
         top_n: int = 15,
     ) -> dict[str, Any]:
-        """Explain the latest observed cycle of one engine."""
 
         if isinstance(top_n, bool) or not isinstance(top_n, int):
-            raise TypeError("top_n must be an integer.")
+            raise TypeError(
+                "top_n must be an integer."
+            )
 
         if not 1 <= top_n <= len(self.feature_columns):
             raise ValueError(
@@ -63,22 +76,24 @@ class NASA_RULSHAPExplainer:
             engine_data
         )
 
-        # Use exactly the same feature engineering as prediction.
         features = self.inference._build_tree_features(
             data,
             self.feature_columns,
         )
 
-        # Apply the same fitted imputer used by the RF pipeline.
-        transformed = self.imputer.transform(features)
+        transformed = self.imputer.transform(
+            features
+        )
 
-        # Explain the fitted Random Forest estimator.
         shap_values = self.explainer.shap_values(
             transformed,
             check_additivity=True,
         )
 
-        values = np.asarray(shap_values, dtype=float)
+        values = np.asarray(
+            shap_values,
+            dtype=float,
+        )
 
         if values.ndim == 2:
             values = values[0]
@@ -152,18 +167,26 @@ class NASA_RULSHAPExplainer:
                     else "no impact"
                 ),
             }
-            for row in top_features.itertuples(index=False)
+            for row in top_features.itertuples(
+                index=False
+            )
         ]
 
         return {
-            "engine_id": int(data["unit_number"].iloc[0]),
-            "last_cycle": int(data["cycle"].iloc[-1]),
+            "engine_id": int(
+                data["unit_number"].iloc[0]
+            ),
+            "last_cycle": int(
+                data["cycle"].iloc[-1]
+            ),
             "model": "random_forest",
             "predicted_rul_cycles": prediction,
             "baseline_rul_cycles": base_value,
             "reconstructed_prediction": reconstructed_prediction,
             "additivity_error": additivity_error,
-            "explained_features": len(self.feature_columns),
+            "explained_features": len(
+                self.feature_columns
+            ),
             "top_features": contributions,
             "explanation_method": "SHAP TreeExplainer",
             "feature_perturbation": "tree_path_dependent",
